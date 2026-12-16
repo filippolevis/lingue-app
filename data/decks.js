@@ -1,0 +1,58 @@
+// Mazzi inclusi. Formato: [fronte, lettura, significato]. Puoi aggiungerne altri dall'app (Ripasso → Importa carte).
+window.DECKS = [
+{ id: 'hsk1', lang: 'zh', name: 'HSK 1 (150 parole)', tts: 'zh-CN', cards: [
+['爱','ài','amare'],['八','bā','otto'],['爸爸','bàba','papà'],['杯子','bēizi','bicchiere, tazza'],['北京','Běijīng','Pechino'],
+['本','běn','classificatore per libri'],['不','bù','non'],['不客气','bú kèqi','prego, di niente'],['菜','cài','piatto; verdura'],['茶','chá','tè'],
+['吃','chī','mangiare'],['出租车','chūzūchē','taxi'],['打电话','dǎ diànhuà','telefonare'],['大','dà','grande'],['的','de','particella possessiva'],
+['点','diǎn','ora (in punto); un po\''],['电脑','diànnǎo','computer'],['电视','diànshì','televisione'],['电影','diànyǐng','film'],['东西','dōngxi','cosa, oggetto'],
+['都','dōu','tutti, entrambi'],['读','dú','leggere (ad alta voce)'],['对不起','duìbuqǐ','scusa'],['多','duō','molto, tanti'],['多少','duōshao','quanto, quanti'],
+['儿子','érzi','figlio'],['二','èr','due'],['饭店','fàndiàn','ristorante; hotel'],['飞机','fēijī','aereo'],['分钟','fēnzhōng','minuto'],
+['高兴','gāoxìng','contento'],['个','gè','classificatore generico'],['工作','gōngzuò','lavoro; lavorare'],['狗','gǒu','cane'],['汉语','Hànyǔ','lingua cinese'],
+['好','hǎo','buono, bene'],['号','hào','numero; giorno del mese'],['喝','hē','bere'],['和','hé','e, con'],['很','hěn','molto'],
+['后面','hòumiàn','dietro'],['回','huí','tornare'],['会','huì','saper fare; essere probabile'],['几','jǐ','quanti (pochi)'],['家','jiā','casa, famiglia'],
+['叫','jiào','chiamarsi; chiamare'],['今天','jīntiān','oggi'],['九','jiǔ','nove'],['开','kāi','aprire; guidare'],['看','kàn','guardare, leggere'],
+['看见','kànjiàn','vedere'],['块','kuài','yuan (parlato); pezzo'],['来','lái','venire'],['老师','lǎoshī','insegnante'],['了','le','particella: azione compiuta, cambiamento'],
+['冷','lěng','freddo'],['里','lǐ','dentro'],['六','liù','sei'],['妈妈','māma','mamma'],['吗','ma','particella interrogativa'],
+['买','mǎi','comprare'],['猫','māo','gatto'],['没关系','méi guānxi','non importa'],['没有','méiyǒu','non avere; non c\'è'],['米饭','mǐfàn','riso cotto'],
+['名字','míngzi','nome'],['明天','míngtiān','domani'],['哪','nǎ','quale'],['哪儿','nǎr','dove'],['那','nà','quello'],
+['呢','ne','particella: e tu?; azione in corso'],['能','néng','potere, essere in grado'],['你','nǐ','tu'],['年','nián','anno'],['女儿','nǚ\'ér','figlia'],
+['朋友','péngyou','amico'],['漂亮','piàoliang','bello, carino'],['苹果','píngguǒ','mela'],['七','qī','sette'],['前面','qiánmiàn','davanti'],
+['钱','qián','soldi'],['请','qǐng','per favore; invitare'],['去','qù','andare'],['热','rè','caldo'],['人','rén','persona'],
+['认识','rènshi','conoscere (qualcuno)'],['三','sān','tre'],['商店','shāngdiàn','negozio'],['上','shàng','sopra; salire'],['上午','shàngwǔ','mattina'],
+['少','shǎo','poco, pochi'],['谁','shéi','chi'],['什么','shénme','cosa, che'],['十','shí','dieci'],['时候','shíhou','momento, quando'],
+['是','shì','essere'],['书','shū','libro'],['水','shuǐ','acqua'],['水果','shuǐguǒ','frutta'],['睡觉','shuìjiào','dormire'],
+['说','shuō','parlare, dire'],['四','sì','quattro'],['岁','suì','anni (di età)'],['他','tā','lui'],['她','tā','lei'],
+['太','tài','troppo'],['天气','tiānqì','tempo (meteo)'],['听','tīng','ascoltare'],['同学','tóngxué','compagno di classe'],['喂','wéi','pronto (al telefono)'],
+['我','wǒ','io'],['我们','wǒmen','noi'],['五','wǔ','cinque'],['喜欢','xǐhuan','piacere'],['下','xià','sotto; scendere'],
+['下午','xiàwǔ','pomeriggio'],['下雨','xià yǔ','piovere'],['先生','xiānsheng','signore'],['现在','xiànzài','adesso'],['想','xiǎng','volere; pensare'],
+['小','xiǎo','piccolo'],['小姐','xiǎojiě','signorina'],['些','xiē','alcuni'],['写','xiě','scrivere'],['谢谢','xièxie','grazie'],
+['星期','xīngqī','settimana'],['学生','xuésheng','studente'],['学习','xuéxí','studiare'],['学校','xuéxiào','scuola'],['一','yī','uno'],
+['衣服','yīfu','vestiti'],['医生','yīshēng','medico'],['医院','yīyuàn','ospedale'],['椅子','yǐzi','sedia'],['有','yǒu','avere; esserci'],
+['月','yuè','mese; luna'],['在','zài','trovarsi a; stare facendo'],['再见','zàijiàn','arrivederci'],['怎么','zěnme','come'],['怎么样','zěnmeyàng','com\'è, come va'],
+['这','zhè','questo'],['中国','Zhōngguó','Cina'],['中午','zhōngwǔ','mezzogiorno'],['住','zhù','abitare'],['桌子','zhuōzi','tavolo'],
+['字','zì','carattere'],['昨天','zuótiān','ieri'],['坐','zuò','sedersi; prendere (un mezzo)'],['做','zuò','fare']
+]},
+{ id: 'es-parlato', lang: 'es', name: 'Spagnolo: frasi per parlare', tts: 'es-ES', cards: [
+['A mí me parece que…','','A me sembra che…'],['Lo que pasa es que…','','Il fatto è che…'],['No estoy seguro de que…','','Non sono sicuro che… (+ congiuntivo)'],
+['¿Cómo se dice…?','','Come si dice…?'],['Se me ha olvidado la palabra','','Mi è sfuggita la parola'],['Hace poco me enteré de que…','','Da poco ho scoperto che…'],
+['Depende de…','','Dipende da…'],['Por un lado… por otro lado…','','Da un lato… dall\'altro…'],['Estoy de acuerdo contigo','','Sono d\'accordo con te'],
+['No tiene nada que ver','','Non c\'entra niente'],['Me da igual','','Per me è uguale'],['Tengo ganas de…','','Ho voglia di…'],
+['Acabo de…','','Ho appena…'],['Sigo trabajando en…','','Continuo a lavorare su…'],['Vale la pena','','Ne vale la pena'],
+['Me cuesta…','','Faccio fatica a…'],['Echar de menos','','Sentire la mancanza'],['Darse cuenta de','','Rendersi conto di'],
+['Al fin y al cabo','','Alla fine dei conti'],['Sin embargo','','Tuttavia'],['O sea','','Cioè'],['Es decir','','Vale a dire'],
+['Por cierto','','A proposito'],['¿Me lo puedes repetir más despacio?','','Me lo puoi ripetere più lentamente?'],['Ojalá…','','Magari… (+ congiuntivo)'],
+['Aunque','','Anche se'],['El caso es que…','','Il punto è che…'],['La inteligencia artificial','','L\'intelligenza artificiale'],['El ordenador / el portátil','','Il computer / il portatile'],
+['Descargar una aplicación','','Scaricare un\'app'],['La nube','','Il cloud'],['Actualizar','','Aggiornare'],['Una herramienta','','Uno strumento'],
+['Funcionar / no funcionar','','Funzionare / non funzionare'],['Quedar (con alguien)','','Darsi appuntamento (con qualcuno)']
+]},
+{ id: 'de-b1', lang: 'de', name: 'Tedesco: frasi B1', tts: 'de-DE', cards: [
+['Meiner Meinung nach…','','Secondo me… (verbo al 2° posto)'],['Ich finde, dass…','','Trovo che… (verbo in fondo)'],['Es kommt darauf an','','Dipende'],
+['Das stimmt','','È vero'],['Ich bin nicht sicher, ob…','','Non sono sicuro se…'],['Ich habe keine Ahnung','','Non ne ho idea'],
+['Wie sagt man…?','','Come si dice…?'],['Könnten Sie das bitte wiederholen?','','Potrebbe ripetere, per favore?'],['Ich interessiere mich für…','','Mi interesso di… (+ Akk.)'],
+['Ich freue mich auf…','','Non vedo l\'ora di… (futuro)'],['Ich freue mich über…','','Sono contento di… (presente)'],['Es lohnt sich','','Ne vale la pena'],
+['Trotzdem','','Comunque, nonostante ciò'],['Deshalb','','Perciò (verbo al 2° posto)'],['Obwohl','','Benché (verbo in fondo)'],
+['Weil','','Perché (verbo in fondo)'],['Denn','','Perché (ordine normale)'],['Seit zwei Jahren','','Da due anni'],
+['herunterladen','','scaricare'],['der Rechner','','il computer'],['die Datei','','il file'],['speichern','','salvare'],
+['die Einstellungen','','le impostazioni'],['Das funktioniert nicht','','Non funziona'],['sich verabreden','','darsi appuntamento']
+]}
+];

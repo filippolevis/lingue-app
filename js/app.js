@@ -1,0 +1,199 @@
+'use strict';
+{
+const L={
+ zh:{n:'Cinese',c:'var(--zh)',goal:2000,base:15,lv:[[0,'Principiante'],[100,'HSK 1'],[250,'HSK 2'],[500,'HSK 3'],[1000,'HSK 4'],[2000,'HSK 5 · B2']],st:'Lingua difficile in costruzione'},
+ es:{n:'Spagnolo',c:'var(--es)',goal:200,base:0,lv:[[0,'Parlato A1'],[40,'Parlato A2'],[110,'Parlato B1'],[200,'B2']],st:'Lingua facile in costruzione'},
+ de:{n:'Tedesco',c:'var(--de)',goal:525,base:0,lv:[[0,'A2'],[250,'B1'],[525,'B2']],st:'In pausa: ascolto passivo, attiva dopo lo spagnolo'},
+ en:{n:'Inglese',c:'var(--en)',goal:0,base:0,lv:[[0,'C1']],st:'Mantenimento passivo'}
+};
+const R=(l,m,a,h,u,ul)=>({l,m,a,h,u,ul});
+const ANKI=R('zh',10,'Ripasso carte','Le carte in scadenza e 10 nuove: i minuti si registrano da soli','#ripasso','Apri il ripasso');
+const DAYS=[
+ [ANKI,R('zh',15,'Ripasso grammatica','I punti della settimana sulla Chinese Grammar Wiki','https://resources.allsetlearning.com/chinese/grammar/','Grammar Wiki'),R('zh',10,'Caratteri a mano','Scrittura guidata: 5 caratteri delle carte viste','#pratica','Apri la scrittura'),R('zh',10,'Mini-test','10 frasi della settimana: traduci dall\'italiano e controlla')],
+ [ANKI,R('zh',20,'Lezione HSK','Una lezione di Chinese Zero to Hero, con pausa e ripetizione','https://www.youtube.com/@ChineseZeroToHero','YouTube')],
+ [ANKI,R('zh',10,'Caratteri a mano','Scrittura guidata: 5 caratteri dalla lezione di lunedì','#pratica','Apri la scrittura'),R('es',10,'Shadowing','Ripeti in sovrapposizione 3 minuti di Español con Juan','https://www.youtube.com/@espanolconjuan','YouTube')],
+ [ANKI,R('zh',20,'Input comprensibile','Un video di Mandarin Corner al tuo livello, prima senza poi con sottotitoli','https://www.youtube.com/@MandarinCorner2','YouTube')],
+ [ANKI,R('es',20,'Parlato','Monologo registrato di 2 minuti su un tema tech, poi riascolta','#pratica','Apri il parlato')],
+ [ANKI,R('zh',10,'Toni e pinyin','Allenamento toni: ascolta e scegli il pinyin giusto','#pratica','Apri i toni'),R('zh',10,'Lettura','Un testo breve graduato (Du Chinese gratis o Pleco)')],
+ [ANKI,R('es',35,'Tandem','Videochiamata su Tandem o HelloTalk: metà in spagnolo, metà in italiano')]
+];
+const PASS=['zh','zh','es','zh','de','zh','en'];
+const PASSHINT={zh:'Cinese: riascolta la lezione della settimana o Mandarin Corner',es:'Spagnolo: Xataka, Loop Infinito o Hoy Hablamos',de:'Tedesco: Easy German o DW "Langsam gesprochene Nachrichten"',en:'Inglese: un podcast tech (Hard Fork, Acquired, The Vergecast)'};
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parse=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const KEY='lingue-v1';
+let S={logs:{},tests:{},meta:{base:{},self:{}}};
+try{const c=JSON.parse(localStorage.getItem(KEY));if(c)S=Object.assign(S,c)}catch(e){}
+const saveLocal=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let db=null;
+const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),1800)};
+
+async function put(coll,obj){
+ S[coll][obj.id]=obj;saveLocal();render();
+ if(db){try{await db.doc(coll+'/'+obj.id).set(obj)}catch(e){toast('Non salvato online: '+(e.message||e))}}
+}
+async function del(coll,id){
+ delete S[coll][id];saveLocal();render();
+ if(db){try{await db.doc(coll+'/'+id).delete()}catch(e){toast('Non cancellato online')}}
+}
+async function putMeta(){
+ saveLocal();render();
+ if(db){try{await db.doc('meta/settings').set(S.meta)}catch(e){toast('Impostazioni non salvate online')}}
+}
+
+const logs=()=>Object.values(S.logs);
+const base=l=>+(S.meta.base?.[l]??L[l].base)||0;
+const eff=(arr)=>arr.reduce((s,x)=>s+(x.t==='p'?x.m/2:x.m),0)/60;
+function level(l,h){let r=L[l].lv[0][1];for(const[t,n]of L[l].lv)if(h>=t)r=n;return r}
+function monday(d){const x=new Date(d);const w=(x.getDay()+6)%7;x.setDate(x.getDate()-w);x.setHours(0,0,0,0);return x}
+
+function streak(){
+ const days=new Set(logs().map(x=>x.d));
+ const d=new Date();let n=0;
+ if(!days.has(ymd(d)))d.setDate(d.getDate()-1);
+ while(days.has(ymd(d))){n++;d.setDate(d.getDate()-1)}
+ return n;
+}
+
+function renderToday(){
+ const now=new Date(),td=ymd(now),dow=now.getDay();
+ $('today').textContent=now.toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+ const all=logs();
+ const wk=ymd(monday(now));
+ const weekA=all.filter(x=>x.d>=wk&&x.d<=td&&x.t==='a');
+ const wmin=weekA.reduce((s,x)=>s+x.m,0);
+ $('s-streak').textContent=streak();
+ $('s-week').textContent=Math.round(wmin);
+ $('s-today').textContent=Math.round(all.filter(x=>x.d===td).reduce((s,x)=>s+x.m,0));
+ const by={};weekA.forEach(x=>by[x.l]=(by[x.l]||0)+x.m);
+ $('weekbar').innerHTML=Object.keys(L).map(l=>by[l]?`<i style="width:${Math.min(100,by[l]/240*100)}%;background:${L[l].c}" title="${L[l].n}"></i>`:'').join('');
+ $('plan').innerHTML=DAYS[dow].map((a,i)=>{
+  const k='r'+dow+'-'+i;const auto={'Ripasso carte':'srs','Toni e pinyin':'toni','Caratteri a mano':'scrittura','Parlato':'parlato'}[a.a];const done=all.find(x=>x.d===td&&(x.k===k||(auto&&x.k===auto&&x.l===a.l)));
+  return `<div class="act"><span class="dot" style="background:${L[a.l].c}"></span><div><h3>${esc(a.a)} · ${L[a.l].n}</h3><p>${esc(a.h)}${a.u?` · <a href="${a.u}"${a.u[0]==='#'?'':' target="_blank" rel="noopener"'}>${esc(a.ul)}</a>`:''}</p></div><button data-k="${k}" data-i="${i}" aria-pressed="${!!done}">${done?'Fatto':a.m+' min'}</button></div>`
+ }).join('');
+ const pl=PASS[dow];
+ $('passive-hint').textContent='Oggi: '+PASSHINT[pl]+'. Registra quanto hai ascoltato.';
+ $('passive').innerHTML=[10,20,30].map(m=>`<button data-p="${pl}" data-m="${m}">+${m} min ${L[pl].n.toLowerCase()}</button>`).join('')+
+  `<select id="p-other" aria-label="Altra lingua" style="width:auto">${Object.keys(L).map(l=>`<option value="${l}" ${l===pl?'selected':''}>${L[l].n}</option>`).join('')}</select>`;
+}
+
+function renderProgress(){
+ const all=logs(),now=new Date(),cut=new Date(now);cut.setDate(cut.getDate()-28);const cs=ymd(cut);
+ $('langs').innerHTML=Object.keys(L).map(l=>{
+  const g=L[l],mine=all.filter(x=>x.l===l);
+  const act=mine.filter(x=>x.t==='a').reduce((s,x)=>s+x.m,0)/60,pas=mine.filter(x=>x.t==='p').reduce((s,x)=>s+x.m,0)/60;
+  const h=base(l)+eff(mine);
+  const pace=eff(mine.filter(x=>x.d>=cs))/4;
+  let eta='—';
+  if(g.goal){if(h>=g.goal)eta='Raggiunto';else if(pace>0){const d=new Date();d.setDate(d.getDate()+Math.ceil((g.goal-h)/pace*7));eta=d.toLocaleDateString('it-IT',{month:'short',year:'numeric'})}else eta='Serve ritmo'}
+  const pct=g.goal?Math.min(100,h/g.goal*100):100;
+  return `<div class="lang"><div class="top"><h3 style="color:${g.c}">${g.n}</h3><span class="lvl">${esc(level(l,h))}${S.meta.self?.[l]?` · per te: ${esc(S.meta.self[l])}`:''}</span></div>
+  <p class="meta">${g.st}</p>
+  <div class="bar" style="margin-top:10px"><i style="width:${pct}%;background:${g.c}"></i></div>
+  <div class="kv"><div><b>${h.toFixed(1)} h</b>ore utili${g.goal?' su '+g.goal:''}</div><div><b>${act.toFixed(1)} h</b>attive</div><div><b>${pas.toFixed(1)} h</b>ascolto</div><div><b>${pace.toFixed(1)} h</b>a settimana</div><div><b>${eta}</b>${g.goal?'B2 previsto':''}</div></div>
+  <label style="margin-top:10px;max-width:260px">Il tuo livello percepito<input data-self="${l}" id="self-${l}" value="${esc(S.meta.self?.[l]||'')}" placeholder="Es. HSK 2, B1 parlato"></label></div>`
+ }).join('');
+ $('legend').innerHTML=Object.keys(L).map(l=>`<span><i style="background:${L[l].c}"></i>${L[l].n}</span>`).join('');
+ const m0=monday(now),rows=[];let mx=240;
+ for(let w=7;w>=0;w--){const a=new Date(m0);a.setDate(a.getDate()-7*w);const b=new Date(a);b.setDate(b.getDate()+6);
+  const s=ymd(a),e=ymd(b),by={};let t=0;all.filter(x=>x.d>=s&&x.d<=e).forEach(x=>{by[x.l]=(by[x.l]||0)+x.m;t+=x.m});mx=Math.max(mx,t);rows.push({a,by,t})}
+ $('weeks').innerHTML=rows.map(r=>`<div class="wk"><span>${r.a.toLocaleDateString('it-IT',{day:'numeric',month:'short'})}</span><div class="bar">${Object.keys(L).map(l=>r.by[l]?`<i style="width:${r.by[l]/mx*100}%;background:${L[l].c}"></i>`:'').join('')}</div><span>${Math.round(r.t)} min</span></div>`).join('');
+ $('f-base').innerHTML=Object.keys(L).map(l=>`<label>${L[l].n} (ore)<input type="number" min="0" step="1" id="base-${l}" data-base="${l}" value="${base(l)}"></label>`).join('');
+}
+
+function renderLog(){
+ const arr=logs().sort((a,b)=>b.d.localeCompare(a.d)||(b.ts||0)-(a.ts||0));
+ $('logrows').innerHTML=arr.slice(0,100).map(x=>`<tr><td>${esc(x.d)}</td><td>${esc(L[x.l]?.n||x.l)}</td><td>${Math.round(x.m)}</td><td>${x.t==='p'?'Ascolto':'Attivo'}</td><td>${esc(x.a)}</td><td><button class="ghost" data-dl="${esc(x.id)}" aria-label="Elimina">Elimina</button></td></tr>`).join('');
+ $('lognote').textContent=arr.length?`${arr.length} sessioni registrate${arr.length>100?', mostrate le ultime 100':''}.`:'Nessuna sessione ancora: segna la prima attività di oggi.';
+ const ts=Object.values(S.tests).sort((a,b)=>b.d.localeCompare(a.d));
+ $('testrows').innerHTML=ts.map(x=>`<tr><td>${esc(x.d)}</td><td>${esc(L[x.l]?.n||x.l)}</td><td>${esc(x.n)}</td><td>${esc(x.s)}</td><td>${esc(x.o)}</td><td><button class="ghost" data-dt="${esc(x.id)}">Elimina</button></td></tr>`).join('')||'<tr><td colspan="6" class="note">Nessun test ancora. Il primo controllo mensile è la prima domenica del mese.</td></tr>';
+}
+
+let render=function(){renderToday();renderProgress();renderLog()}
+
+const opts=Object.keys(L).map(l=>`<option value="${l}">${L[l].n}</option>`).join('');
+$('l-l').innerHTML=opts;$('t-l').innerHTML=opts;
+$('l-d').value=ymd(new Date());$('t-d').value=ymd(new Date());
+
+function route(){
+ const v=(location.hash.slice(1))||'oggi';const ok=['oggi','ripasso','pratica','progressi','registro','test'].includes(v)?v:'oggi';
+ for(const s of['oggi','ripasso','pratica','progressi','registro','test'])$('v-'+s).hidden=s!==ok;
+ document.querySelectorAll('#nav a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+ok));
+ window.dispatchEvent(new CustomEvent('view',{detail:ok}));
+}
+addEventListener('hashchange',route);route();
+
+$('plan').addEventListener('click',e=>{
+ const b=e.target.closest('button[data-k]');if(!b)return;
+ const td=ymd(new Date()),k=b.dataset.k,ex=logs().find(x=>x.d===td&&x.k===k);
+ if(!ex&&b.getAttribute('aria-pressed')==='true'){toast('Registrato dalla pratica in app: lo trovi nel Registro');return}
+ if(ex){del('logs',ex.id);return}
+ const a=DAYS[new Date().getDay()][+b.dataset.i];
+ put('logs',{id:uid(),d:td,l:a.l,m:a.m,t:'a',a:a.a,k,ts:Date.now()});toast(`${a.a}: ${a.m} min registrati`);
+});
+$('passive').addEventListener('click',e=>{
+ const b=e.target.closest('button[data-m]');if(!b)return;
+ const l=$('p-other')?.value||b.dataset.p,m=+b.dataset.m;
+ put('logs',{id:uid(),d:ymd(new Date()),l,m,t:'p',a:'Ascolto',ts:Date.now()});toast(`+${m} min di ascolto in ${L[l].n.toLowerCase()}`);
+});
+$('passive').addEventListener('change',e=>{if(e.target.id==='p-other'){const l=e.target.value;document.querySelectorAll('#passive button').forEach(b=>{b.textContent=`+${b.dataset.m} min ${L[l].n.toLowerCase()}`})}});
+$('f-log').addEventListener('submit',e=>{e.preventDefault();
+ const m=+$('l-m').value;if(!m)return;
+ put('logs',{id:uid(),d:$('l-d').value||ymd(new Date()),l:$('l-l').value,m,t:$('l-t').value,a:$('l-a').value.trim(),ts:Date.now()});
+ $('l-m').value='';$('l-a').value='';toast('Sessione registrata');
+});
+$('f-test').addEventListener('submit',e=>{e.preventDefault();
+ put('tests',{id:uid(),d:$('t-d').value,l:$('t-l').value,n:$('t-n').value.trim(),s:$('t-s').value.trim(),o:$('t-o').value.trim()});
+ $('t-n').value='';$('t-s').value='';$('t-o').value='';toast('Test salvato');
+});
+document.addEventListener('click',e=>{
+ const a=e.target.closest('[data-dl]');if(a){del('logs',a.dataset.dl);toast('Sessione eliminata')}
+ const t=e.target.closest('[data-dt]');if(t){del('tests',t.dataset.dt);toast('Test eliminato')}
+});
+document.addEventListener('change',e=>{
+ const s=e.target.dataset?.self,b=e.target.dataset?.base;
+ if(s){S.meta.self=Object.assign({},S.meta.self,{[s]:e.target.value.trim()});putMeta()}
+ if(b){S.meta.base=Object.assign({},S.meta.base,{[b]:Math.max(0,+e.target.value||0)});putMeta()}
+});
+const copy=async(t,msg)=>{try{await navigator.clipboard.writeText(t);toast(msg)}catch(e){$('imp').value=t;toast('Copia non consentita: il testo è nel riquadro sotto')}};
+$('cp-csv').addEventListener('click',()=>{
+ const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+ const rows=logs().sort((a,b)=>a.d.localeCompare(b.d)).map(x=>[x.d,x.l,x.m,x.t==='p'?'passivo':'attivo',x.a].map(q).join(','));
+ copy(['data,lingua,minuti,tipo,attivita',...rows].join('\n'),'CSV copiato');
+});
+$('cp-json').addEventListener('click',()=>{S.meta.lastBackup=ymd(new Date());saveLocal();copy(JSON.stringify({logs:logs(),tests:Object.values(S.tests),meta:S.meta,study:window.STUDY?.export?.()}),'Backup copiato: incollalo in Note o in un file')});
+$('do-imp').addEventListener('click',async()=>{
+ let d;try{d=JSON.parse($('imp').value)}catch(e){toast('JSON non valido');return}
+ const ok=x=>x&&typeof x.id==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x.d);
+ const ls=(d.logs||[]).filter(x=>ok(x)&&L[x.l]&&+x.m>0).map(x=>({id:x.id,d:x.d,l:x.l,m:+x.m,t:x.t==='p'?'p':'a',a:String(x.a||''),k:x.k?String(x.k):undefined,ts:+x.ts||0}));
+ const ts=(d.tests||[]).filter(ok).map(x=>({id:x.id,d:x.d,l:String(x.l),n:String(x.n||''),s:String(x.s||''),o:String(x.o||'')}));
+ for(const x of ls){if(x.k===undefined)delete x.k;await put('logs',x)}
+ for(const x of ts)await put('tests',x);
+ if(d.meta&&typeof d.meta==='object'){S.meta=Object.assign({},S.meta,{base:Object.assign({},d.meta.base),self:Object.assign({},d.meta.self)});await putMeta()}
+ if(d.study)window.STUDY?.import?.(d.study);
+ $('imp').value='';toast(`Importate ${ls.length} sessioni e ${ts.length} test`);
+});
+
+function addMinutes(l,k,a,min){
+ if(min<=0)return;const td=ymd(new Date());
+ const ex=logs().find(x=>x.d===td&&x.k===k&&x.l===l);
+ if(ex)put('logs',Object.assign({},ex,{m:Math.round((ex.m+min)*10)/10}));
+ else put('logs',{id:uid(),d:td,l,m:Math.round(min*10)/10,t:'a',a,k,ts:Date.now()});
+}
+window.APP={L,$,esc,ymd,uid,toast,render:()=>render(),addMinutes,addTest:o=>put('tests',Object.assign({id:uid(),d:ymd(new Date())},o)),
+ onRender:[]};
+const _render=render;render=function(){_render();(window.APP?.onRender||[]).forEach(f=>{try{f()}catch(e){console.error(e)}})};
+render();
+
+(async()=>{
+ const sync=$('sync');
+ let p=false;try{p=await navigator.storage?.persist?.()}catch(e){}
+ const last=S.meta.lastBackup;
+ sync.textContent='I dati sono salvati su questo dispositivo'+(p?' in modo persistente':'')+'. Fai un backup dal Registro una volta al mese'+(last?' (ultimo: '+last+')':'')+'.';
+ if('serviceWorker' in navigator)try{await navigator.serviceWorker.register('sw.js')}catch(e){}
+})();
+}
