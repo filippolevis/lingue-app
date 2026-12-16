@@ -20,17 +20,23 @@ const TTS = { zh: 'zh-CN', es: 'es-ES', de: 'de-DE', en: 'en-GB' };
 let voices = [];
 const loadVoices = () => { try { voices = speechSynthesis.getVoices(); } catch (e) {} };
 loadVoices(); try { speechSynthesis.onvoiceschanged = loadVoices; } catch (e) {}
+let utter = null;
+const iOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 function say(text, lang, rate = 0.85) {
   try {
-    speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(text);
-    u.lang = lang; u.rate = rate;
+    if (!('speechSynthesis' in window)) return A.toast('Questo browser non legge ad alta voce');
+    if (!voices.length) loadVoices();
     const v = voices.find(v => v.lang.replace('_', '-') === lang) || voices.find(v => v.lang.startsWith(lang.slice(0, 2)));
-    if (v) u.voice = v;
-    speechSynthesis.speak(u);
+    if (voices.length && !v) return A.toast(iOS ? 'Manca la voce: Impostazioni › Accessibilità › Contenuti letti › Voci' : 'Manca la voce: Impostazioni di Sistema › Accessibilità › Contenuti letti › Voce di sistema › Gestisci voci');
+    if (speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel();
+    speechSynthesis.resume();
+    utter = new SpeechSynthesisUtterance(text);
+    utter.lang = lang; utter.rate = rate; if (v) utter.voice = v;
+    utter.onerror = e => { if (e.error !== 'interrupted' && e.error !== 'canceled') A.toast('Audio non riuscito: ' + e.error); };
+    speechSynthesis.speak(utter);
+    if (iOS && !localStorage.getItem('lingue-audio-hint')) { try { localStorage.setItem('lingue-audio-hint', '1'); } catch (e) {} A.toast('Non senti nulla? Togli il silenzioso dell\'iPhone'); }
   } catch (e) { A.toast('Audio non disponibile su questo browser'); }
 }
-
 // ---------- tempo di studio: max 60 s per azione, registrato nel tracker ----------
 function timer(k, label) {
   let last = 0, acc = 0, lang = 'zh';
