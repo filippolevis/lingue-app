@@ -18,7 +18,7 @@
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#ecebf2);--mut:light-dark(#5d6170,#9a9db0);
---line:light-dark(#e3e4ea,#262838);--soft:light-dark(#f3f4f8,#161827);--acc:light-dark(#1d2bd8,#8a93ff);--on:#fff;
+--line:light-dark(#e3e4ea,#262838);--soft:light-dark(#f3f4f8,#161827);--acc:light-dark(#1d2bd8,#8a93ff);--on:light-dark(#fff,#0d0e18);
 --zh:#d6293e;--es:#d98a00;--de:#0f8a7d;--en:#5b4fcf}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -27,12 +27,12 @@ h1,h2,h3{font-family:Spectral,Georgia,serif;font-weight:500;line-height:1.08;mar
 h1{font-size:clamp(32px,6vw,48px)}h2{font-size:26px;margin:28px 0 12px}h3{font-size:20px}
 a{color:var(--acc)}
 .wrap{max-width:880px;margin:0 auto;padding:0 16px 64px}
-header{background:var(--acc);color:var(--on)}
+header{background:#1d2bd8;color:#fff}
 header .wrap{padding-top:20px;padding-bottom:0}
-header h1{color:var(--on)}
+header h1{color:#fff}
 .sub{opacity:.85;margin:6px 0 16px}
 nav{display:flex;gap:4px;overflow-x:auto}
-nav a{flex:none;color:var(--on);text-decoration:none;padding:12px 14px;min-height:44px;border-radius:10px 10px 0 0;font-weight:500;opacity:.8}
+nav a{flex:none;color:#fff;text-decoration:none;padding:12px 14px;min-height:44px;border-radius:10px 10px 0 0;font-weight:500;opacity:.8}
 nav a[aria-current]{background:var(--bg);color:var(--ink);opacity:1}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0}
 .stat{border-top:3px solid var(--ink);padding-top:8px}
