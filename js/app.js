@@ -108,9 +108,11 @@ function renderProgress(){
 function renderLog(){
  const arr=logs().sort((a,b)=>b.d.localeCompare(a.d)||(b.ts||0)-(a.ts||0));
  $('logrows').innerHTML=arr.slice(0,100).map(x=>`<tr><td>${esc(x.d)}</td><td>${esc(L[x.l]?.n||x.l)}</td><td>${Math.round(x.m)}</td><td>${x.t==='p'?'Ascolto':'Attivo'}</td><td>${esc(x.a)}</td><td><button class="ghost" data-dl="${esc(x.id)}" aria-label="Elimina">Elimina</button></td></tr>`).join('');
+ $('logrows').closest('table').hidden=!arr.length;
  $('lognote').textContent=arr.length?`${arr.length} sessioni registrate${arr.length>100?', mostrate le ultime 100':''}.`:'Nessuna sessione ancora: segna la prima attività di oggi.';
  const ts=Object.values(S.tests).sort((a,b)=>b.d.localeCompare(a.d));
- $('testrows').innerHTML=ts.map(x=>`<tr><td>${esc(x.d)}</td><td>${esc(L[x.l]?.n||x.l)}</td><td>${esc(x.n)}</td><td>${esc(x.s)}</td><td>${esc(x.o)}</td><td><button class="ghost" data-dt="${esc(x.id)}">Elimina</button></td></tr>`).join('')||'<tr><td colspan="6" class="note">Nessun test ancora. Il primo controllo mensile è la prima domenica del mese.</td></tr>';
+ $('testrows').innerHTML=ts.map(x=>`<tr><td>${esc(x.d)}</td><td>${esc(L[x.l]?.n||x.l)}</td><td>${esc(x.n)}</td><td>${esc(x.s)}</td><td>${esc(x.o)}</td><td><button class="ghost" data-dt="${esc(x.id)}">Elimina</button></td></tr>`).join('');
+ $('testrows').closest('table').hidden=!ts.length;$('testnote').textContent=ts.length?'':'Nessun test ancora. Il primo controllo mensile è la prima domenica del mese.';
 }
 
 let render=function(){renderToday();renderProgress();renderLog()}

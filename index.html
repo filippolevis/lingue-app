@@ -31,9 +31,9 @@ header{background:#1d2bd8;color:#fff}
 header .wrap{padding-top:20px;padding-bottom:0}
 header h1{color:#fff}
 .sub{opacity:.85;margin:6px 0 16px}
-nav{display:flex;gap:4px;overflow-x:auto}
-nav a{flex:none;color:#fff;text-decoration:none;padding:12px 14px;min-height:44px;border-radius:10px 10px 0 0;font-weight:500;opacity:.8}
-nav a[aria-current]{background:var(--bg);color:var(--ink);opacity:1}
+nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding-bottom:14px}@media(min-width:640px){nav{grid-template-columns:repeat(6,minmax(0,1fr))}}
+nav a{color:#fff;text-decoration:none;padding:11px 4px;min-height:44px;border-radius:10px;background:rgba(255,255,255,.12);font-weight:500;text-align:center;font-size:16px;white-space:nowrap}
+nav a[aria-current]{background:#fff;color:#1d2bd8}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0}
 .stat{border-top:3px solid var(--ink);padding-top:8px}
 .stat b{display:block;font-family:Spectral,serif;font-size:34px;font-weight:500;line-height:1.1}
@@ -50,9 +50,15 @@ button.fill,button[aria-pressed=true]{background:var(--acc);color:var(--on)}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,nav a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 button.ghost{border-color:var(--line);color:var(--mut)}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-form.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;align-items:end}
-label{display:grid;gap:4px;font-size:14px;color:var(--mut)}
-input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:9px 10px;min-height:44px;width:100%}
+form.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr));gap:12px 10px;align-items:start}
+form.grid>button{align-self:end}
+label{display:grid;grid-template-rows:auto auto;align-content:start;gap:4px;font-size:14px;line-height:1.3;color:var(--mut)}
+input,select,textarea{font:inherit;font-size:16px;line-height:1.3;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:9px 10px;min-height:46px;width:100%;max-width:100%;margin:0}
+input:not([type=checkbox]),select{height:46px}
+select{-webkit-appearance:none;appearance:none;padding-right:34px;background-image:linear-gradient(45deg,transparent 50%,var(--mut) 50%),linear-gradient(135deg,var(--mut) 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 12px) 50%;background-size:6px 6px;background-repeat:no-repeat}
+input[type=date]{-webkit-appearance:none;appearance:none;display:block;min-width:0;text-align:left}
+input[type=date]::-webkit-date-and-time-value{text-align:left;margin:0}
+input[type=date]::-webkit-calendar-picker-indicator{opacity:.6}
 textarea{min-height:110px;font-family:ui-monospace,monospace;font-size:14px}
 .lang{border-top:1px solid var(--line);padding:16px 0}
 .lang .top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
@@ -100,13 +106,13 @@ summary{cursor:pointer;font-weight:500;min-height:44px;display:flex;align-items:
 </nav>
 </div></header>
 
-<main class="wrap">
+<main class="wrap" style="padding-top:16px">
 <p class="note" id="sync"></p>
 
 <section id="v-oggi">
 <div class="stats">
 <div class="stat"><b id="s-streak">0</b><span>giorni di fila</span></div>
-<div class="stat"><b id="s-week">0</b><span>min attivi questa settimana su 240</span></div>
+<div class="stat"><b id="s-week">0</b><span>min attivi in settimana (obiettivo 240)</span></div>
 <div class="stat"><b id="s-today">0</b><span>min oggi</span></div>
 </div>
 <div class="bar" id="weekbar"></div>
@@ -206,7 +212,7 @@ summary{cursor:pointer;font-weight:500;min-height:44px;display:flex;align-items:
 
 <section id="v-test" hidden>
 <h2>Test e autovalutazioni</h2>
-<p class="meta">Simulazioni d'esame (HSK, DELE, Goethe) e il controllo mensile: 2 minuti di monologo, voto da 1 a 5.</p>
+<p class="meta" style="margin-bottom:14px">Simulazioni d'esame (HSK, DELE, Goethe) e il controllo mensile: 2 minuti di monologo, voto da 1 a 5.</p>
 <form class="grid" id="f-test">
 <label>Data<input type="date" id="t-d" required></label>
 <label>Lingua<select id="t-l"></select></label>
@@ -216,6 +222,7 @@ summary{cursor:pointer;font-weight:500;min-height:44px;display:flex;align-items:
 <button class="fill" type="submit">Salva test</button>
 </form>
 <div class="scroll" style="margin-top:16px"><table class="stack"><thead><tr><th>Data</th><th>Lingua</th><th>Test</th><th>Risultato</th><th>Note</th><th></th></tr></thead><tbody id="testrows"></tbody></table></div>
+<p class="note" id="testnote"></p>
 </section>
 </main>
 <div class="toast" id="toast" role="status"></div>
