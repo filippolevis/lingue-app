@@ -78,6 +78,7 @@ th{color:var(--mut);font-weight:500;font-size:14px}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:15px;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.on{opacity:1}
 [hidden]{display:none!important}
+.why{border-left:4px solid var(--es);background:var(--soft);padding:12px 14px;border-radius:0 12px 12px 0;margin:8px 0 4px}.why h3{font-size:18px;margin-bottom:4px}.why p{margin:4px 0;font-size:15px}
 .card{border:1.5px solid var(--line);border-radius:16px;padding:22px 18px;margin:16px 0;text-align:center;min-height:180px;display:grid;place-content:center;gap:8px}
 .big{font-size:clamp(48px,14vw,88px);line-height:1.1;font-family:"Noto Sans SC","PingFang SC","Hiragino Sans GB",sans-serif}
 .big.lat{font-family:Spectral,serif;font-size:clamp(28px,7vw,44px)}
@@ -118,6 +119,7 @@ summary{cursor:pointer;font-weight:500;min-height:44px;display:flex;align-items:
 <div class="bar" id="weekbar"></div>
 <p class="meta" id="due-line" style="margin-top:12px"></p>
 <h2>Studio attivo</h2>
+<div class="why" id="why" hidden></div>
 <div id="plan"></div>
 <h2>Ascolto nei momenti morti</h2>
 <p class="meta" id="passive-hint"></p>

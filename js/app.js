@@ -59,6 +59,38 @@ function streak(){
  return n;
 }
 
+const LESSON={zh:{name:'Chinese Zero to Hero',u:'https://www.youtube.com/@ChineseZeroToHero'}};
+function todayPlan(now){
+ const dow=now.getDay(),td=ymd(now),why=[];
+ const items=DAYS[dow].map(a=>Object.assign({},a));
+ const cx=window.STUDY?.ctx?.()||{};
+ const take=(want)=>{ // toglie minuti alle attività di cinese più lunghe (non al ripasso), lasciandone almeno 5
+  let got=0;const from=[];
+  while(got<want){const c=items.filter(a=>a.l==='zh'&&a.a!=='Ripasso carte'&&a.m>5).sort((x,y)=>y.m-x.m)[0];if(!c)break;
+   const t=Math.min(5,want-got,c.m-5);c.m-=t;got+=t;if(!from.includes(c.a))from.push(c.a)}
+  return got?{m:got,a:from.join('» e «')}:null};
+ // 1. lezione HSK: quale fare
+ const les=+S.meta.lesson||1;
+ items.forEach(a=>{if(a.a==='Lezione HSK'){a.h=`Lezione ${les} di ${LESSON.zh.name}: guardala con pausa e ripeti ad alta voce`;a.lesson=1}});
+ // 4. spagnolo indietro in settimana
+ const mon=monday(now),all=logs();let exp=0;
+ for(let d=new Date(mon);ymd(d)<td;d.setDate(d.getDate()+1))DAYS[d.getDay()].forEach(a=>{if(a.l==='es')exp+=a.m});
+ const esDone=all.filter(x=>x.l==='es'&&x.t==='a'&&x.d>=ymd(mon)&&x.d<td).reduce((s,x)=>s+x.m,0);
+ if(exp-esDone>=20&&!items.some(a=>a.l==='es')){const c=take(10);if(c){items.push(R('es',c.m,'Recupero spagnolo','Shadowing o un vocale su HelloTalk: 10 minuti','#pratica','Apri il parlato'));why.push(`Lo spagnolo è indietro di ${Math.round(exp-esDone)} minuti questa settimana: ${c.m} minuti di recupero (presi da «${c.a}»).`)}}
+ // 2. carte accumulate
+ const due=cx.zhDue||0,srs=items.find(a=>a.a==='Ripasso carte');
+ if(srs&&due>=cx.backlog){const c=take(10);if(c)srs.m+=c.m;why.push(`Hai ${due} carte di cinese da ripassare: ${c?`oggi ${c.m} minuti in più di ripasso (presi da «${c.a}») e `:''}nessuna carta nuova finché non scendi sotto ${cx.backlog}.`)
+  srs.h='Smaltisci le carte in scadenza, niente carte nuove oggi'}
+ else if(srs&&due===0&&cx.zhNew===0&&cx.zhSeen)srs.h='Nessuna carta in scadenza: ripassa le difficili o importa un mazzo nuovo';
+ // 3. toni
+ if(cx.toneN>=10&&cx.toneAcc<0.7&&!items.some(a=>a.a==='Toni e pinyin')){
+  const c=take(5);if(c){items.push(R('zh',c.m,'Toni e pinyin','Esercizio extra sui toni','#pratica','Apri i toni'));why.push(`Nei toni sei al ${Math.round(cx.toneAcc*100)}% nelle ultime ${cx.toneN} risposte: ${c.m} minuti di toni in più (presi da «${c.a}»).`)}}
+ else if(cx.toneN>=20&&cx.toneAcc>=0.9){const t=items.find(a=>a.a==='Toni e pinyin'),r=items.find(a=>a.a==='Lettura');if(t&&r&&t.m>5){t.m-=5;r.m+=5;why.push(`Nei toni sei al ${Math.round(cx.toneAcc*100)}%: meno toni e più lettura.`)}}
+ // 5. giorni saltati
+ const y=new Date(now);y.setDate(y.getDate()-1);
+ if(all.length&&!all.some(x=>x.d===ymd(y)))why.push('Ieri non hai registrato nulla: non recuperare tutto oggi, fai il piano normale. Conta la costanza, non le ore.');
+ return{items,why};
+}
 function renderToday(){
  const now=new Date(),td=ymd(now),dow=now.getDay();
  $('today').textContent=now.toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
@@ -71,8 +103,10 @@ function renderToday(){
  $('s-today').textContent=Math.round(all.filter(x=>x.d===td).reduce((s,x)=>s+x.m,0));
  const by={};weekA.forEach(x=>by[x.l]=(by[x.l]||0)+x.m);
  $('weekbar').innerHTML=Object.keys(L).map(l=>by[l]?`<i style="width:${Math.min(100,by[l]/240*100)}%;background:${L[l].c}" title="${L[l].n}"></i>`:'').join('');
- $('plan').innerHTML=DAYS[dow].map((a,i)=>{
-  const k='r'+dow+'-'+i;const auto={'Ripasso carte':'srs','Toni e pinyin':'toni','Caratteri a mano':'scrittura','Parlato':'parlato'}[a.a];const done=all.find(x=>x.d===td&&(x.k===k||(auto&&x.k===auto&&x.l===a.l)));
+ const P=todayPlan(now);window._plan=P.items;
+ $('why').innerHTML=P.why.length?'<h3>Perché oggi è diverso</h3>'+P.why.map(w=>`<p>${esc(w)}</p>`).join(''):'';$('why').hidden=!P.why.length;
+ $('plan').innerHTML=P.items.map((a,i)=>{
+  const k='r'+dow+'-'+a.a.replace(/\W+/g,'');const auto={'Ripasso carte':'srs','Toni e pinyin':'toni','Caratteri a mano':'scrittura','Parlato':'parlato'}[a.a];const done=all.find(x=>x.d===td&&(x.k===k||(auto&&x.k===auto&&x.l===a.l)));
   return `<div class="act"><span class="dot" style="background:${L[a.l].c}"></span><div><h3>${esc(a.a)} · ${L[a.l].n}</h3><p>${esc(a.h)}${a.u?` · <a href="${a.u}"${a.u[0]==='#'?'':' target="_blank" rel="noopener"'}>${esc(a.ul)}</a>`:''}</p></div><button data-k="${k}" data-i="${i}" aria-pressed="${!!done}">${done?'Fatto':a.m+' min'}</button></div>`
  }).join('');
  const pl=PASS[dow];
@@ -102,7 +136,7 @@ function renderProgress(){
  for(let w=7;w>=0;w--){const a=new Date(m0);a.setDate(a.getDate()-7*w);const b=new Date(a);b.setDate(b.getDate()+6);
   const s=ymd(a),e=ymd(b),by={};let t=0;all.filter(x=>x.d>=s&&x.d<=e).forEach(x=>{by[x.l]=(by[x.l]||0)+x.m;t+=x.m});mx=Math.max(mx,t);rows.push({a,by,t})}
  $('weeks').innerHTML=rows.map(r=>`<div class="wk"><span>${r.a.toLocaleDateString('it-IT',{day:'numeric',month:'short'})}</span><div class="bar">${Object.keys(L).map(l=>r.by[l]?`<i style="width:${r.by[l]/mx*100}%;background:${L[l].c}"></i>`:'').join('')}</div><span>${Math.round(r.t)} min</span></div>`).join('');
- $('f-base').innerHTML=Object.keys(L).map(l=>`<label>${L[l].n} (ore)<input type="number" min="0" step="1" id="base-${l}" data-base="${l}" value="${base(l)}"></label>`).join('');
+ $('f-base').innerHTML=Object.keys(L).map(l=>`<label>${L[l].n} (ore)<input type="number" min="0" step="1" id="base-${l}" data-base="${l}" value="${base(l)}"></label>`).join('')+`<label>Prossima lezione di Chinese Zero to Hero<input type="number" min="1" step="1" id="lesson-n" data-lesson="1" value="${+S.meta.lesson||1}"></label>`;
 }
 
 function renderLog(){
@@ -133,9 +167,10 @@ $('plan').addEventListener('click',e=>{
  const b=e.target.closest('button[data-k]');if(!b)return;
  const td=ymd(new Date()),k=b.dataset.k,ex=logs().find(x=>x.d===td&&x.k===k);
  if(!ex&&b.getAttribute('aria-pressed')==='true'){toast('Registrato dalla pratica in app: lo trovi nel Registro');return}
- if(ex){del('logs',ex.id);return}
- const a=DAYS[new Date().getDay()][+b.dataset.i];
- put('logs',{id:uid(),d:td,l:a.l,m:a.m,t:'a',a:a.a,k,ts:Date.now()});toast(`${a.a}: ${a.m} min registrati`);
+ if(ex){if(ex.les){S.meta.lesson=Math.max(1,(+S.meta.lesson||1)-1);putMeta()}del('logs',ex.id);return}
+ const a=window._plan[+b.dataset.i];
+ if(a.lesson){S.meta.lesson=(+S.meta.lesson||1)+1;putMeta()}
+ put('logs',{id:uid(),d:td,l:a.l,m:a.m,t:'a',a:a.a,k,ts:Date.now(),les:a.lesson?1:undefined});toast(`${a.a}: ${a.m} min registrati`);
 });
 $('passive').addEventListener('click',e=>{
  const b=e.target.closest('button[data-m]');if(!b)return;
@@ -160,6 +195,7 @@ document.addEventListener('change',e=>{
  const s=e.target.dataset?.self,b=e.target.dataset?.base;
  if(s){S.meta.self=Object.assign({},S.meta.self,{[s]:e.target.value.trim()});putMeta()}
  if(b){S.meta.base=Object.assign({},S.meta.base,{[b]:Math.max(0,+e.target.value||0)});putMeta()}
+ if(e.target.dataset?.lesson){S.meta.lesson=Math.max(1,Math.round(+e.target.value||1));putMeta()}
 });
 const copy=async(t,msg)=>{try{await navigator.clipboard.writeText(t);toast(msg)}catch(e){$('imp').value=t;toast('Copia non consentita: il testo è nel riquadro sotto')}};
 $('cp-csv').addEventListener('click',()=>{
@@ -171,11 +207,11 @@ $('cp-json').addEventListener('click',()=>{S.meta.lastBackup=ymd(new Date());sav
 $('do-imp').addEventListener('click',async()=>{
  let d;try{d=JSON.parse($('imp').value)}catch(e){toast('JSON non valido');return}
  const ok=x=>x&&typeof x.id==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x.d);
- const ls=(d.logs||[]).filter(x=>ok(x)&&L[x.l]&&+x.m>0).map(x=>({id:x.id,d:x.d,l:x.l,m:+x.m,t:x.t==='p'?'p':'a',a:String(x.a||''),k:x.k?String(x.k):undefined,ts:+x.ts||0}));
+ const ls=(d.logs||[]).filter(x=>ok(x)&&L[x.l]&&+x.m>0).map(x=>({id:x.id,d:x.d,l:x.l,m:+x.m,t:x.t==='p'?'p':'a',a:String(x.a||''),k:x.k?String(x.k):undefined,ts:+x.ts||0,les:x.les?1:undefined}));
  const ts=(d.tests||[]).filter(ok).map(x=>({id:x.id,d:x.d,l:String(x.l),n:String(x.n||''),s:String(x.s||''),o:String(x.o||'')}));
- for(const x of ls){if(x.k===undefined)delete x.k;await put('logs',x)}
+ for(const x of ls){if(x.k===undefined)delete x.k;if(x.les===undefined)delete x.les;await put('logs',x)}
  for(const x of ts)await put('tests',x);
- if(d.meta&&typeof d.meta==='object'){S.meta=Object.assign({},S.meta,{base:Object.assign({},d.meta.base),self:Object.assign({},d.meta.self)});await putMeta()}
+ if(d.meta&&typeof d.meta==='object'){S.meta=Object.assign({},S.meta,{base:Object.assign({},d.meta.base),self:Object.assign({},d.meta.self)},d.meta.lesson?{lesson:+d.meta.lesson||1}:{});await putMeta()}
  if(d.study)window.STUDY?.import?.(d.study);
  $('imp').value='';toast(`Importate ${ls.length} sessioni e ${ts.length} test`);
 });

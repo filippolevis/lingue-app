@@ -66,9 +66,12 @@ function sched(st, g, now) {
 }
 const fmt = ms => { const m = ms / MIN; return m < 60 ? Math.round(m) + ' min' : m < 1440 ? Math.round(m / 60) + ' h' : Math.round(m / 1440) + ' g'; };
 
+const BACKLOG = 40;
+function dueCount(d, ahead = 20 * MIN) { const t = Date.now() + ahead; let n = 0; for (const c of d.cards) { const s = SR.cards[cid(d, c)]; if (s && s.due <= t) n++; } return n; }
 function newLeft(d) {
   const td = A.ymd(new Date());
   if (SR.newDay.d !== td) SR.newDay = { d: td, n: {} };
+  if (dueCount(d) >= BACKLOG) return 0;
   return Math.max(0, (+SR.set.newPerDay || 0) - (SR.newDay.n[d.id] || 0));
 }
 function counts(d) {
@@ -122,8 +125,8 @@ function show() {
   const d = deck(); $('writer-box').hidden = true;
   cur = nextCard(d); shown = false; $('answer').hidden = true;
   if (!cur) {
-    const k = counts(d);
-    $('card').innerHTML = `<h3>Finito per oggi</h3><p class="meta">${k.tomorrow ? k.tomorrow + ' carte tornano domani.' : 'Nessuna carta in scadenza.'} Puoi alzare le nuove al giorno se hai tempo, ma 10 è il ritmo sostenibile con 30 minuti.</p>`;
+    const k = counts(d), bl = dueCount(d) >= BACKLOG;
+    $('card').innerHTML = bl ? `<h3>Pausa dalle carte nuove</h3><p class="meta">Hai ${dueCount(d)} carte in arretrato: le nuove tornano quando scendi sotto ${BACKLOG}.</p>` : `<h3>Finito per oggi</h3><p class="meta">${k.tomorrow ? k.tomorrow + ' carte tornano domani.' : 'Nessuna carta in scadenza.'} Puoi alzare le nuove al giorno se hai tempo, ma 10 è il ritmo sostenibile con 30 minuti.</p>`;
     T.srs.stop(); return;
   }
   $('card').innerHTML = front(d, cur.c) + `<div class="cardlinks"><button class="fill" id="reveal">Mostra risposta</button></div>`;
@@ -212,6 +215,7 @@ $('tone-opts').addEventListener('click', e => {
   const b = e.target.closest('[data-o]'); if (!b || !tq || tq.done) return;
   tq.done = true; T.toni.tick('zh'); tscore.n++;
   const ok = b.dataset.o === tq.right; if (ok) tscore.ok++;
+  SR.toneHist = [...(SR.toneHist || []), ok ? 1 : 0].slice(-30); save(); A.render();
   document.querySelectorAll('#tone-opts button').forEach(x => { if (x.dataset.o === tq.right) x.classList.add('ok'); else if (x === b) x.classList.add('no'); });
   $('tone-card').innerHTML = `<div class="big">${esc(tq.c[0])}</div><div class="py">${esc(tq.c[1])} · toni ${tonesOf(tq.c[1]).join('-')}</div><div class="mean">${esc(tq.c[2])}</div>${/3,3/.test(tonesOf(tq.c[1]).join()) ? '<p class="meta">Due terzi toni di fila: il primo si pronuncia come un secondo tono.</p>' : ''}
    <div class="cardlinks"><button data-tsay>Riascolta</button><button class="fill" data-tnext>Prossima</button></div>`;
@@ -303,6 +307,11 @@ $('pmode').addEventListener('click', e => { const b = e.target.closest('[data-p]
 
 // ---------- backup ----------
 window.STUDY = {
+  ctx: () => {
+    const zh = decks().filter(d => d.lang === 'zh'); const h = SR.toneHist || [];
+    return { backlog: BACKLOG, zhDue: zh.reduce((s, d) => s + dueCount(d), 0), zhNew: zh.reduce((s, d) => s + counts(d).left, 0),
+      zhSeen: zh.some(d => d.cards.some(c => SR.cards[cid(d, c)])), toneN: h.length, toneAcc: h.length ? h.reduce((a, b) => a + b, 0) / h.length : 1 };
+  },
   export: () => ({ srs: SR, decks: CUSTOM }),
   import: x => { if (x && typeof x === 'object') { if (x.srs && x.srs.cards) SR = Object.assign(SR, x.srs); if (Array.isArray(x.decks)) { const ids = new Set(CUSTOM.map(d => d.id)); x.decks.forEach(d => { if (d && d.id && Array.isArray(d.cards) && !ids.has(d.id)) CUSTOM.push(d); }); } save(); deckOptions(); A.render(); } }
 };
