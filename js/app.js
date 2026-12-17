@@ -9,13 +9,13 @@ const L={
 const R=(l,m,a,h,u,ul)=>({l,m,a,h,u,ul});
 const ANKI=R('zh',10,'Ripasso carte','Le carte in scadenza e 10 nuove: i minuti si registrano da soli','#ripasso','Apri il ripasso');
 const DAYS=[
- [ANKI,R('zh',15,'Grammatica e frasi','Ripassa le frasi in scadenza, poi il punto consigliato','#frasi','Apri Frasi e grammatica'),R('zh',10,'Caratteri a mano','Scrittura guidata: 5 caratteri delle carte viste','#scrittura','Apri la scrittura'),R('zh',10,'Mini-test','10 frasi della settimana: traduci dall\'italiano e controlla')],
+ [ANKI,R('zh',15,'Grammatica e frasi','Ripassa le frasi in scadenza, poi il punto consigliato','#frasi','Apri Frasi e grammatica'),R('zh',10,'Caratteri a mano','Scrittura guidata: 5 caratteri delle carte viste','#scrittura','Apri la scrittura'),R('zh',10,'Mini-test','10 frasi della settimana: traduci dall\'italiano e controlla','#test','Apri i Test')],
  [ANKI,R('zh',15,'Lezione HSK','Una lezione di Chinese Zero to Hero, con pausa e ripetizione','https://www.youtube.com/@ChineseZeroToHero/playlists','Chinese Zero to Hero'),R('zh',5,'Frasi','Costruisci 3-4 frasi con la grammatica della lezione','#frasi','Apri Frasi e grammatica')],
  [ANKI,R('zh',10,'Caratteri a mano','Scrittura guidata: 5 caratteri dalla lezione di lunedì','#scrittura','Apri la scrittura'),R('es',10,'Shadowing','Ripeti in sovrapposizione 3 minuti di Español con Juan','https://www.youtube.com/@espanolconjuan','Español con Juan')],
  [ANKI,R('zh',20,'Input comprensibile','Un video di Mandarin Corner al tuo livello, prima senza poi con sottotitoli','https://www.youtube.com/@MandarinCorner2','Mandarin Corner')],
  [ANKI,R('es',15,'Parlato','Monologo registrato di 2 minuti su un tema tech, poi riascolta','#parlato','Apri il parlato'),R('es',5,'Frasi spagnolo','Un punto di grammatica spagnola: traduci e confronta','#frasi','Apri Frasi e grammatica')],
- [ANKI,R('zh',10,'Toni e pinyin','Allenamento toni: ascolta e scegli il pinyin giusto','#toni','Apri i toni'),R('zh',10,'Lettura','Un testo breve graduato (Du Chinese gratis o Pleco)')],
- [ANKI,R('es',35,'Tandem','Videochiamata su Tandem o HelloTalk: metà in spagnolo, metà in italiano')]
+ [ANKI,R('zh',10,'Toni e pinyin','Allenamento toni: ascolta e scegli il pinyin giusto','#toni','Apri i toni'),R('zh',10,'Lettura','Un testo breve graduato (Du Chinese gratis o Pleco)','https://duchinese.net','Du Chinese')],
+ [ANKI,R('es',35,'Tandem','Videochiamata su Tandem o HelloTalk: metà in spagnolo, metà in italiano','https://www.hellotalk.com','HelloTalk')]
 ];
 // Passi concreti per ogni attività ("Come si fa")
 const STEPS={
@@ -44,7 +44,7 @@ const EXTRA=[
  [R('zh',15,'Mandarin Corner','Un video breve per principianti, solo ascolto','https://www.youtube.com/@MandarinCorner2','Mandarin Corner'),R('es',10,'Parlato','Un monologo di 2 minuti','#parlato','Apri il parlato'),R('zh',10,'Scrittura','Altri 5 caratteri','#scrittura','Apri la scrittura')],
  [R('zh',10,'Ripasso in ascolto','Ripasso in modo «Ascoltare»','#ripasso','Apri il ripasso'),R('es',15,'Hoy Hablamos','Un episodio breve, poi riassumilo ad alta voce','https://www.hoyhablamos.com','Hoy Hablamos'),R('de',10,'Nicos Weg','Un episodio del corso gratuito DW','https://www.youtube.com/@dwlearngerman','DW Deutsch lernen'),R('de',5,'Parlato tedesco','Due-tre domande al tuo livello (scegli Tedesco)','#parlato','Apri il parlato')],
  [R('zh',15,'Lezione HSK','Anticipa la prossima lezione di Chinese Zero to Hero','https://www.youtube.com/@ChineseZeroToHero/playlists','Chinese Zero to Hero'),R('es',10,'Carte di spagnolo','Ripasso del mazzo «primi passi»: leggi ogni frase ad alta voce','#ripasso','Apri il ripasso'),R('zh',10,'Toni','Altre 20 parole di toni','#toni','Apri i toni')],
- [R('zh',15,'Mandarin Corner','Un video tech o di vita quotidiana, con sottotitoli','https://www.youtube.com/@MandarinCorner2','Mandarin Corner'),R('es',20,'Tandem extra','Una chiamata breve o messaggi vocali su HelloTalk'),R('de',15,'Easy German','Un episodio podcast nei momenti morti','https://www.easygerman.org/podcast','Easy German')],
+ [R('zh',15,'Mandarin Corner','Un video tech o di vita quotidiana, con sottotitoli','https://www.youtube.com/@MandarinCorner2','Mandarin Corner'),R('es',20,'Tandem extra','Una chiamata breve o messaggi vocali su HelloTalk','https://www.hellotalk.com','HelloTalk'),R('de',15,'Easy German','Un episodio podcast nei momenti morti','https://www.easygerman.org/podcast','Easy German')],
  [R('es',15,'Diario','Scrivi 5-8 frasi su un tema e fattele correggere su HelloTalk','#diario','Apri il diario'),R('zh',15,'Ripasso settimana','Riguarda gli appunti e rifai le carte sbagliate','#ripasso','Apri il ripasso'),R('es',15,'Dreaming Spanish','Un video su un tema che ti interessa','https://www.dreaming.com','Dreaming Spanish'),R('en',20,'Inglese tech','Un episodio di Hard Fork o Acquired','https://www.youtube.com/@hardfork','Hard Fork')]
 ];
 const CH={ // canali di ascolto, link verificati
@@ -53,6 +53,10 @@ const CH={ // canali di ascolto, link verificati
  de:[['Easy German','https://www.youtube.com/@EasyGerman'],['Easy German Podcast','https://www.easygerman.org/podcast'],['DW Deutsch lernen','https://www.youtube.com/@dwlearngerman']],
  en:[['Hard Fork','https://www.youtube.com/@hardfork'],['Acquired','https://www.acquired.fm']]
 };
+// servizi esterni: ovunque un passo li nomina, compare un bottone (link verificati)
+const EXT=[[/HelloTalk/,'HelloTalk','https://www.hellotalk.com'],[/\bTandem\b/,'Tandem','https://tandem.net'],[/Du Chinese/,'Du Chinese','https://duchinese.net'],[/Pleco/,'Pleco','https://www.pleco.com'],[/Chinese Grammar Wiki/,'Chinese Grammar Wiki','https://resources.allsetlearning.com/chinese/grammar/Main_Page'],[/Chinese Zero to Hero/,'Chinese Zero to Hero','https://www.youtube.com/@ChineseZeroToHero/playlists'],[/Mandarin Corner/,'Mandarin Corner','https://www.youtube.com/@MandarinCorner2'],[/Español con Juan/,'Español con Juan','https://www.youtube.com/@espanolconjuan'],[/Dreaming Spanish/,'Dreaming Spanish','https://www.dreaming.com'],[/Hoy Hablamos/,'Hoy Hablamos','https://www.hoyhablamos.com'],[/Xataka/,'Xataka','https://www.youtube.com/@xataka'],[/Easy German/,'Easy German','https://www.youtube.com/@EasyGerman'],[/Nicos Weg|\bDW\b/,'DW Deutsch lernen','https://www.youtube.com/@dwlearngerman'],[/Hard Fork/,'Hard Fork','https://www.youtube.com/@hardfork'],[/Acquired/,'Acquired','https://www.acquired.fm']];
+const extBtns=(txt,skip)=>EXT.filter(([re,n,u])=>re.test(txt)&&!(skip||'').includes(u)&&!(skip||'').includes(n)).map(([re,n,u])=>`<a class="btn" href="${u}" target="_blank" rel="noopener">${esc(n)} ↗</a>`).join('');
+const goBtn=(a,fill)=>a.u?`<a class="btn${fill?' fill':''}" href="${a.u}"${a.u[0]==='#'?'':' target="_blank" rel="noopener"'}>${a.u[0]==='#'?esc(a.ul||'Inizia'):esc(a.ul)+' ↗'}</a>`:'';
 const chBtns=l=>CH[l].map(([n,u])=>`<a class="btn" href="${u}" target="_blank" rel="noopener">${esc(n)} ↗</a>`).join('');
 const PASS=['zh','zh','es','zh','de','zh','en'];
 const PASSHINT={zh:'Cinese: riascolta la lezione della settimana o un video di Mandarin Corner',es:'Spagnolo: Hoy Hablamos, Dreaming Spanish o Xataka',de:'Tedesco: Easy German o i video lenti di DW',en:'Inglese: un episodio di Hard Fork o Acquired'};
@@ -163,10 +167,10 @@ function renderToday(){
   const steps=(STEPS[a.a]||[a.h]).map(x=>a.lesson&&/lezione indicata/.test(x)?x.replace('la lezione indicata','la lezione '+(+S.meta.lesson||1)):x);
   return `<li class="ls${done?' done':''}"><div class="lh"><span class="lt">min ${from}–${t0}</span><h3><span class="dot" style="background:${L[a.l].c}"></span>${esc(a.a)} · ${L[a.l].n}</h3></div>
    ${d?`<p class="today">${esc(d)}</p>`:''}<ol class="lsteps">${steps.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>
-   <div class="row">${a.u?`<a class="btn${done?'':' fill'}" href="${a.u}"${a.u[0]==='#'?'':' target="_blank" rel="noopener"'}>${a.u[0]==='#'?'Inizia':esc(a.ul)+' ↗'}</a>`:''}<button data-k="${k}" data-i="${i}" aria-pressed="${!!done}">${done?'✓ Fatto':'Segna fatto · '+a.m+' min'}</button></div></li>`}).join('')}</ol>`;
+   <div class="row">${a.u?`<a class="btn${done?'':' fill'}" href="${a.u}"${a.u[0]==='#'?'':' target="_blank" rel="noopener"'}>${a.u[0]==='#'?'Inizia':esc(a.ul)+' ↗'}</a>`:''}${extBtns(steps.join(' ')+' '+a.h,a.u+' '+a.ul)}<button data-k="${k}" data-i="${i}" aria-pressed="${!!done}">${done?'✓ Fatto':'Segna fatto · '+a.m+' min'}</button></div></li>`}).join('')}</ol>`;
  $('lesson-head').textContent=nDone===P.items.length?`Lezione completata: ${t0} minuti. Se hai tempo, guarda gli extra qui sotto.`:`${P.items.length} passi, ${t0} minuti. Falli in quest'ordine${nDone?`: ${nDone} di ${P.items.length} fatti`:''}.`;
  $('extra').innerHTML=EXTRA[dow].map((a,i)=>{const k='x'+dow+'-'+i,done=all.find(x=>x.d===td&&x.k===k);
-  return `<div class="act"><span class="dot" style="background:${L[a.l].c}"></span><div><h3>${esc(a.a)} · ${L[a.l].n}</h3><p>${esc(a.h)}${a.u?` · <a href="${a.u}"${a.u[0]==='#'?'':' target="_blank" rel="noopener"'}>${esc(a.ul)}</a>`:''}</p></div><button data-x="${i}" aria-pressed="${!!done}">${done?'Fatto':'+'+a.m+' min'}</button></div>`}).join('');
+  return `<div class="act"><span class="dot" style="background:${L[a.l].c}"></span><div><h3>${esc(a.a)} · ${L[a.l].n}</h3><p>${esc(a.h)}</p>${a.u||extBtns(a.h+' '+a.a,a.u+' '+a.ul)?`<div class="row xr">${goBtn(a)}${extBtns(a.h+' '+a.a,a.u+' '+a.ul)}</div>`:''}</div><button data-x="${i}" aria-pressed="${!!done}">${done?'Fatto':'+'+a.m+' min'}</button></div>`}).join('');
  const pl=PASS[dow];
  $('passive-hint').textContent='Oggi: '+PASSHINT[pl]+'. Poi registra quanto hai ascoltato.';
  $('passive-ch').innerHTML=chBtns(pl);
@@ -299,7 +303,7 @@ render();
  const last=S.meta.lastBackup;
  sync.textContent='I dati sono salvati su questo dispositivo'+(p?' in modo persistente':'')+'. Fai un backup dal Registro una volta al mese'+(last?' (ultimo: '+last+')':'')+'.';
  let reg=null;if('serviceWorker' in navigator)try{reg=await navigator.serviceWorker.register('sw.js',{updateViaCache:'none'})}catch(e){}
- const APP_V='11';$('ver').textContent='Versione '+APP_V;
+ const APP_V='12';$('ver').textContent='Versione '+APP_V;
  const check=async()=>{try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();if(j.v&&j.v!==APP_V)$('upd').hidden=false;reg?.update?.()}catch(e){}};
  $('upd-go').addEventListener('click',async()=>{$('upd-go').textContent='Aggiorno…';try{const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)));await reg?.update?.()}catch(e){}location.reload()});
  check();document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});
