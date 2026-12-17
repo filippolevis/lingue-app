@@ -17,6 +17,31 @@ const DAYS=[
  [ANKI,R('zh',10,'Toni e pinyin','Allenamento toni: ascolta e scegli il pinyin giusto','#pratica','Apri i toni'),R('zh',10,'Lettura','Un testo breve graduato (Du Chinese gratis o Pleco)')],
  [ANKI,R('es',35,'Tandem','Videochiamata su Tandem o HelloTalk: metà in spagnolo, metà in italiano')]
 ];
+// Passi concreti per ogni attività ("Come si fa")
+const STEPS={
+ 'Ripasso carte':['Apri Ripasso e fai prima tutte le carte in scadenza.','Poi le nuove: per ognuna leggi ad alta voce e premi Ascolta.','Sii onesto: «Di nuovo» se hai esitato più di 3 secondi.','Fermati a 10 minuti anche se restano carte: tornano domani.'],
+ 'Lezione HSK':['Apri Chinese Zero to Hero su YouTube e cerca la lezione indicata (playlist HSK 1).','Guardala una volta senza fermarti.','Riguardala mettendo in pausa a ogni frase e ripeti ad alta voce.','Scrivi 3-5 parole nuove: le trovi già nel mazzo HSK 1 o le aggiungi con Importa carte.'],
+ 'Ripasso grammatica':['Apri la Chinese Grammar Wiki, livello A1.','Rileggi i punti visti nelle lezioni della settimana.','Per ogni punto scrivi 2 frasi tue su temi tech (puoi digitarle in pinyin).'],
+ 'Caratteri a mano':['Apri Pratica › Scrittura.','Fai 5 caratteri: ognuno finché lo scrivi senza errori.','Se sbagli l\'ordine dei tratti, premi «Mostra i tratti» e rifallo.'],
+ 'Mini-test':['Prendi 10 frasi dalle lezioni della settimana.','Coprile, guarda solo l\'italiano e dille in cinese ad alta voce.','Controlla e segna in Test quante ne hai fatte giuste (es. 7/10).'],
+ 'Input comprensibile':['Apri Mandarin Corner e scegli un video «beginner» o «HSK 1-2» di 5-10 minuti.','Prima visione senza sottotitoli: capisci il senso, non ogni parola.','Seconda visione con sottotitoli cinesi e pinyin.','Una parola utile? Aggiungila al ripasso.'],
+ 'Shadowing':['Apri un video di Español con Juan.','Scegli 3 minuti e ripeti in sovrapposizione, mezzo secondo dopo di lui.','Imita ritmo e intonazione, non solo le parole. Rifallo 2-3 volte.'],
+ 'Parlato':['Apri Pratica › Parlato e scegli spagnolo.','Leggi il tema e parla 2 minuti senza fermarti: se manca una parola, girale intorno.','Riascoltati e annota 2 errori o parole che ti sono mancate.','Dai un voto da 1 a 5: finisce nei Test.'],
+ 'Toni e pinyin':['Apri Pratica › Toni e fai 15-20 parole.','Quando sbagli, riascolta lentamente e ripeti la parola ad alta voce 3 volte.','Attenzione ai due terzi toni di fila: il primo diventa secondo.'],
+ 'Lettura':['Apri Du Chinese (le lezioni gratuite) o il lettore di Pleco, livello HSK 1.','Leggi un testo breve ad alta voce.','Tocca solo le parole che non capisci e salvane al massimo 3.'],
+ 'Tandem':['Su Tandem o HelloTalk cerca un madrelingua spagnolo che studia italiano.','Videochiamata di 35 minuti: 15 in spagnolo, 15 in italiano, 5 per le correzioni.','Prepara 3 domande su un tema tech prima della chiamata.','Alla fine chiedi di scriverti le 3 correzioni più importanti.'],
+ 'Recupero spagnolo':['10 minuti di shadowing con Español con Juan,','oppure un vocale di 2 minuti a un partner di HelloTalk.']
+};
+// Se hai tempo extra: in ordine di utilità
+const EXTRA=[
+ [R('zh',10,'Altre carte nuove','Alza di 5 le nuove al giorno solo per oggi, se il ripasso è a zero','#ripasso','Apri il ripasso'),R('es',15,'Dreaming Spanish','Un video «Intermediate» su un tema che ti interessa','https://www.dreamingspanish.com','Dreaming Spanish'),R('de',10,'Easy German','Un episodio di strada con sottotitoli tedeschi','https://www.youtube.com/@EasyGerman','YouTube')],
+ [R('zh',10,'Riguarda la lezione','Ripeti la lezione di oggi a velocità 0,75 e fai shadowing','https://www.youtube.com/@ChineseZeroToHero','YouTube'),R('zh',10,'Toni','Altre 20 parole di toni','#pratica','Apri i toni'),R('es',15,'Xataka o Loop Infinito','Un episodio tech in spagnolo','https://www.youtube.com/@xataka','YouTube')],
+ [R('zh',15,'Mandarin Corner','Un video breve per principianti, solo ascolto','https://www.youtube.com/@MandarinCorner2','YouTube'),R('es',10,'Parlato','Un monologo di 2 minuti','#pratica','Apri il parlato'),R('zh',10,'Scrittura','Altri 5 caratteri','#pratica','Apri la scrittura')],
+ [R('zh',10,'Ripasso in ascolto','Ripasso in modo «Ascoltare»','#ripasso','Apri il ripasso'),R('es',15,'Hoy Hablamos','Un episodio breve, poi riassumilo ad alta voce','https://www.hoyhablamos.com','Hoy Hablamos'),R('de',10,'Nicos Weg','Un episodio del corso gratuito DW','https://learngerman.dw.com','DW')],
+ [R('zh',15,'Lezione HSK','Anticipa la prossima lezione di Chinese Zero to Hero','https://www.youtube.com/@ChineseZeroToHero','YouTube'),R('es',10,'Carte di spagnolo','Ripasso del mazzo «frasi per parlare»','#ripasso','Apri il ripasso'),R('zh',10,'Toni','Altre 20 parole di toni','#pratica','Apri i toni')],
+ [R('zh',15,'Mandarin Corner','Un video tech o di vita quotidiana, con sottotitoli','https://www.youtube.com/@MandarinCorner2','YouTube'),R('es',20,'Tandem extra','Una chiamata breve o messaggi vocali su HelloTalk'),R('de',15,'Easy German','Un episodio podcast nei momenti morti','https://www.easygerman.org/podcast','Easy German')],
+ [R('zh',15,'Ripasso settimana','Riguarda gli appunti e rifai le carte sbagliate','#ripasso','Apri il ripasso'),R('es',15,'Dreaming Spanish','Un video su un tema che ti interessa','https://www.dreamingspanish.com','Dreaming Spanish'),R('en',20,'Inglese tech','Un episodio di Hard Fork o Acquired')]
+];
 const PASS=['zh','zh','es','zh','de','zh','en'];
 const PASSHINT={zh:'Cinese: riascolta la lezione della settimana o Mandarin Corner',es:'Spagnolo: Xataka, Loop Infinito o Hoy Hablamos',de:'Tedesco: Easy German o DW "Langsam gesprochene Nachrichten"',en:'Inglese: un podcast tech (Hard Fork, Acquired, The Vergecast)'};
 const $=i=>document.getElementById(i);
@@ -107,8 +132,10 @@ function renderToday(){
  $('why').innerHTML=P.why.length?'<h3>Perché oggi è diverso</h3>'+P.why.map(w=>`<p>${esc(w)}</p>`).join(''):'';$('why').hidden=!P.why.length;
  $('plan').innerHTML=P.items.map((a,i)=>{
   const k='r'+dow+'-'+a.a.replace(/\W+/g,'');const auto={'Ripasso carte':'srs','Toni e pinyin':'toni','Caratteri a mano':'scrittura','Parlato':'parlato'}[a.a];const done=all.find(x=>x.d===td&&(x.k===k||(auto&&x.k===auto&&x.l===a.l)));
-  return `<div class="act"><span class="dot" style="background:${L[a.l].c}"></span><div><h3>${esc(a.a)} · ${L[a.l].n}</h3><p>${esc(a.h)}${a.u?` · <a href="${a.u}"${a.u[0]==='#'?'':' target="_blank" rel="noopener"'}>${esc(a.ul)}</a>`:''}</p></div><button data-k="${k}" data-i="${i}" aria-pressed="${!!done}">${done?'Fatto':a.m+' min'}</button></div>`
+  return `<div class="act"><span class="dot" style="background:${L[a.l].c}"></span><div><h3>${esc(a.a)} · ${L[a.l].n}</h3><p>${esc(a.h)}${a.u?` · <a href="${a.u}"${a.u[0]==='#'?'':' target="_blank" rel="noopener"'}>${esc(a.ul)}</a>`:''}</p>${STEPS[a.a]?`<details class="steps"><summary>Come si fa</summary><ol>${STEPS[a.a].map(x=>`<li>${esc(a.lesson&&/lezione indicata/.test(x)?x.replace('la lezione indicata','la lezione '+(+S.meta.lesson||1)):x)}</li>`).join('')}</ol></details>`:''}</div><button data-k="${k}" data-i="${i}" aria-pressed="${!!done}">${done?'Fatto':a.m+' min'}</button></div>`
  }).join('');
+ $('extra').innerHTML=EXTRA[dow].map((a,i)=>{const k='x'+dow+'-'+i,done=all.find(x=>x.d===td&&x.k===k);
+  return `<div class="act"><span class="dot" style="background:${L[a.l].c}"></span><div><h3>${esc(a.a)} · ${L[a.l].n}</h3><p>${esc(a.h)}${a.u?` · <a href="${a.u}"${a.u[0]==='#'?'':' target="_blank" rel="noopener"'}>${esc(a.ul)}</a>`:''}</p></div><button data-x="${i}" aria-pressed="${!!done}">${done?'Fatto':'+'+a.m+' min'}</button></div>`}).join('');
  const pl=PASS[dow];
  $('passive-hint').textContent='Oggi: '+PASSHINT[pl]+'. Registra quanto hai ascoltato.';
  $('passive').innerHTML=[10,20,30].map(m=>`<button data-p="${pl}" data-m="${m}">+${m} min ${L[pl].n.toLowerCase()}</button>`).join('')+
@@ -171,6 +198,11 @@ $('plan').addEventListener('click',e=>{
  const a=window._plan[+b.dataset.i];
  if(a.lesson){S.meta.lesson=(+S.meta.lesson||1)+1;putMeta()}
  put('logs',{id:uid(),d:td,l:a.l,m:a.m,t:'a',a:a.a,k,ts:Date.now(),les:a.lesson?1:undefined});toast(`${a.a}: ${a.m} min registrati`);
+});
+$('extra').addEventListener('click',e=>{
+ const b=e.target.closest('button[data-x]');if(!b)return;const dow=new Date().getDay(),td=ymd(new Date()),k='x'+dow+'-'+b.dataset.x;
+ const ex=logs().find(x=>x.d===td&&x.k===k);if(ex){del('logs',ex.id);return}
+ const a=EXTRA[dow][+b.dataset.x];put('logs',{id:uid(),d:td,l:a.l,m:a.m,t:'a',a:'Extra: '+a.a,k,ts:Date.now()});toast(`Extra: ${a.m} min registrati`);
 });
 $('passive').addEventListener('click',e=>{
  const b=e.target.closest('button[data-m]');if(!b)return;
