@@ -1,5 +1,5 @@
 // Cache per l'uso offline. Cambia VERSION quando aggiorni l'app.
-const VERSION = 'lingue-v7';
+const VERSION = 'lingue-v9';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png',
   './js/app.js', './js/study.js', './data/decks.js', './data/grammar.js', './vendor/hanzi-writer.min.js'];
 

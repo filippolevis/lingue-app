@@ -84,6 +84,15 @@ th{color:var(--mut);font-weight:500;font-size:14px}
 .verdict{border-radius:12px;padding:12px;margin-top:10px;text-align:left}.verdict.ok{background:color-mix(in srgb,var(--de) 18%,transparent)}.verdict.no{background:color-mix(in srgb,var(--zh) 14%,transparent)}
 .chk label{display:flex;gap:8px;align-items:center;color:var(--ink);font-size:15px;min-height:36px}.chk input{width:22px;height:22px;min-height:0}
 .diary{border-top:1px solid var(--line);padding:10px 0}.diary p{margin:4px 0;white-space:pre-wrap}
+.lesson{list-style:none;margin:0;padding:0;counter-reset:ls}
+.ls{border:1.5px solid var(--line);border-radius:14px;padding:14px;margin:12px 0}
+.ls.done{opacity:.6}.ls.done .lsteps,.ls.done .today{display:none}
+.lh{display:grid;gap:2px}.lt{font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums}
+.ls h3{display:flex;align-items:center;gap:8px;font-size:20px}
+.today{margin:8px 0 0;font-weight:600;color:var(--ink)}
+.lsteps{margin:8px 0 12px;padding-left:22px;font-size:15px}.lsteps li{margin:4px 0}
+a.btn{display:inline-flex;align-items:center;text-decoration:none}a.btn.fill{background:var(--acc);color:var(--on)}
+.chl{border-top:1px solid var(--line);padding:10px 0}.chl h3{font-size:18px;margin-bottom:6px}
 .steps{margin-top:6px}.steps summary{min-height:36px;font-size:14px;color:var(--acc)}.steps ol{margin:4px 0 0;padding-left:20px;font-size:15px;color:var(--ink)}.steps li{margin:3px 0}
 .why{border-left:4px solid var(--es);background:var(--soft);padding:12px 14px;border-radius:0 12px 12px 0;margin:8px 0 4px}.why h3{font-size:18px;margin-bottom:4px}.why p{margin:4px 0;font-size:15px}
 .card{border:1.5px solid var(--line);border-radius:16px;padding:22px 18px;margin:16px 0;text-align:center;min-height:180px;display:grid;place-content:center;gap:8px}
@@ -125,7 +134,8 @@ summary{cursor:pointer;font-weight:500;min-height:44px;display:flex;align-items:
 </div>
 <div class="bar" id="weekbar"></div>
 <p class="meta" id="due-line" style="margin-top:12px"></p>
-<h2>Studio attivo</h2>
+<h2>Lezione di oggi</h2>
+<p class="meta" id="lesson-head"></p>
 <div class="why" id="why" hidden></div>
 <div id="plan"></div>
 <h2>Se hai tempo extra</h2>
@@ -133,7 +143,10 @@ summary{cursor:pointer;font-weight:500;min-height:44px;display:flex;align-items:
 <div id="extra"></div>
 <h2>Ascolto nei momenti morti</h2>
 <p class="meta" id="passive-hint"></p>
+<div class="row" id="passive-ch" style="margin-top:10px"></div>
 <div class="row" id="passive" style="margin-top:10px"></div>
+<h2>Tutti i canali di ascolto</h2>
+<div id="channels"></div>
 <h2>Registra altro</h2>
 <form class="grid" id="f-log">
 <label>Data<input type="date" id="l-d" required></label>

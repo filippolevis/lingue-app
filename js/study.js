@@ -424,10 +424,11 @@ $('pmode').addEventListener('click', e => { const b = e.target.closest('[data-p]
 
 // ---------- backup ----------
 window.STUDY = {
+  rec: lang => { const p = G().filter(p => p.lang === lang).find(p => { const st = gState(p); return st.seen < st.n || st.due; }); return p ? p.t : ''; },
   ctx: () => {
     const zh = decks().filter(d => d.lang === 'zh'); const h = SR.toneHist || [];
     return { backlog: BACKLOG, zhDue: zh.reduce((s, d) => s + dueCount(d), 0), zhNew: zh.reduce((s, d) => s + counts(d).left, 0),
-      zhSeen: zh.some(d => d.cards.some(c => SR.cards[cid(d, c)])), toneN: h.length, gramDue: ['zh','es','de'].reduce((s, l) => s + gDueAll(l).length, 0), toneAcc: h.length ? h.reduce((a, b) => a + b, 0) / h.length : 1 };
+      zhSeen: zh.some(d => d.cards.some(c => SR.cards[cid(d, c)])), toneN: h.length, gramDue: ['zh','es','de'].reduce((s, l) => s + gDueAll(l).length, 0), gramDueZh: gDueAll('zh').length, toneAcc: h.length ? h.reduce((a, b) => a + b, 0) / h.length : 1 };
   },
   export: () => ({ srs: SR, decks: CUSTOM }),
   import: x => { if (x && typeof x === 'object') { if (x.srs && x.srs.cards) SR = Object.assign(SR, x.srs); if (Array.isArray(x.decks)) { const ids = new Set(CUSTOM.map(d => d.id)); x.decks.forEach(d => { if (d && d.id && Array.isArray(d.cards) && !ids.has(d.id)) CUSTOM.push(d); }); } save(); deckOptions(); A.render(); } }

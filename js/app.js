@@ -10,9 +10,9 @@ const R=(l,m,a,h,u,ul)=>({l,m,a,h,u,ul});
 const ANKI=R('zh',10,'Ripasso carte','Le carte in scadenza e 10 nuove: i minuti si registrano da soli','#ripasso','Apri il ripasso');
 const DAYS=[
  [ANKI,R('zh',15,'Grammatica e frasi','Ripassa le frasi in scadenza, poi il punto consigliato','#frasi','Apri Frasi e grammatica'),R('zh',10,'Caratteri a mano','Scrittura guidata: 5 caratteri delle carte viste','#scrittura','Apri la scrittura'),R('zh',10,'Mini-test','10 frasi della settimana: traduci dall\'italiano e controlla')],
- [ANKI,R('zh',15,'Lezione HSK','Una lezione di Chinese Zero to Hero, con pausa e ripetizione','https://www.youtube.com/@ChineseZeroToHero','YouTube'),R('zh',5,'Frasi','Costruisci 3-4 frasi con la grammatica della lezione','#frasi','Apri Frasi e grammatica')],
- [ANKI,R('zh',10,'Caratteri a mano','Scrittura guidata: 5 caratteri dalla lezione di lunedì','#scrittura','Apri la scrittura'),R('es',10,'Shadowing','Ripeti in sovrapposizione 3 minuti di Español con Juan','https://www.youtube.com/@espanolconjuan','YouTube')],
- [ANKI,R('zh',20,'Input comprensibile','Un video di Mandarin Corner al tuo livello, prima senza poi con sottotitoli','https://www.youtube.com/@MandarinCorner2','YouTube')],
+ [ANKI,R('zh',15,'Lezione HSK','Una lezione di Chinese Zero to Hero, con pausa e ripetizione','https://www.youtube.com/@ChineseZeroToHero/playlists','Chinese Zero to Hero'),R('zh',5,'Frasi','Costruisci 3-4 frasi con la grammatica della lezione','#frasi','Apri Frasi e grammatica')],
+ [ANKI,R('zh',10,'Caratteri a mano','Scrittura guidata: 5 caratteri dalla lezione di lunedì','#scrittura','Apri la scrittura'),R('es',10,'Shadowing','Ripeti in sovrapposizione 3 minuti di Español con Juan','https://www.youtube.com/@espanolconjuan','Español con Juan')],
+ [ANKI,R('zh',20,'Input comprensibile','Un video di Mandarin Corner al tuo livello, prima senza poi con sottotitoli','https://www.youtube.com/@MandarinCorner2','Mandarin Corner')],
  [ANKI,R('es',15,'Parlato','Monologo registrato di 2 minuti su un tema tech, poi riascolta','#parlato','Apri il parlato'),R('es',5,'Frasi spagnolo','Un punto di grammatica spagnola: traduci e confronta','#frasi','Apri Frasi e grammatica')],
  [ANKI,R('zh',10,'Toni e pinyin','Allenamento toni: ascolta e scegli il pinyin giusto','#toni','Apri i toni'),R('zh',10,'Lettura','Un testo breve graduato (Du Chinese gratis o Pleco)')],
  [ANKI,R('es',35,'Tandem','Videochiamata su Tandem o HelloTalk: metà in spagnolo, metà in italiano')]
@@ -36,16 +36,23 @@ const STEPS={
 };
 // Se hai tempo extra: in ordine di utilità
 const EXTRA=[
- [R('zh',10,'Altre carte nuove','Alza di 5 le nuove al giorno solo per oggi, se il ripasso è a zero','#ripasso','Apri il ripasso'),R('es',15,'Dreaming Spanish','Un video «Intermediate» su un tema che ti interessa','https://www.dreamingspanish.com','Dreaming Spanish'),R('de',10,'Easy German','Un episodio di strada con sottotitoli tedeschi','https://www.youtube.com/@EasyGerman','YouTube')],
- [R('zh',10,'Diario in cinese','5 frasi con la grammatica della settimana','#diario','Apri il diario'),R('zh',10,'Riguarda la lezione','Ripeti la lezione di oggi a velocità 0,75 e fai shadowing','https://www.youtube.com/@ChineseZeroToHero','YouTube'),R('zh',10,'Toni','Altre 20 parole di toni','#toni','Apri i toni'),R('es',15,'Xataka o Loop Infinito','Un episodio tech in spagnolo','https://www.youtube.com/@xataka','YouTube')],
- [R('zh',15,'Mandarin Corner','Un video breve per principianti, solo ascolto','https://www.youtube.com/@MandarinCorner2','YouTube'),R('es',10,'Parlato','Un monologo di 2 minuti','#parlato','Apri il parlato'),R('zh',10,'Scrittura','Altri 5 caratteri','#scrittura','Apri la scrittura')],
- [R('zh',10,'Ripasso in ascolto','Ripasso in modo «Ascoltare»','#ripasso','Apri il ripasso'),R('es',15,'Hoy Hablamos','Un episodio breve, poi riassumilo ad alta voce','https://www.hoyhablamos.com','Hoy Hablamos'),R('de',10,'Nicos Weg','Un episodio del corso gratuito DW','https://learngerman.dw.com','DW')],
- [R('zh',15,'Lezione HSK','Anticipa la prossima lezione di Chinese Zero to Hero','https://www.youtube.com/@ChineseZeroToHero','YouTube'),R('es',10,'Carte di spagnolo','Ripasso del mazzo «frasi per parlare»','#ripasso','Apri il ripasso'),R('zh',10,'Toni','Altre 20 parole di toni','#toni','Apri i toni')],
- [R('zh',15,'Mandarin Corner','Un video tech o di vita quotidiana, con sottotitoli','https://www.youtube.com/@MandarinCorner2','YouTube'),R('es',20,'Tandem extra','Una chiamata breve o messaggi vocali su HelloTalk'),R('de',15,'Easy German','Un episodio podcast nei momenti morti','https://www.easygerman.org/podcast','Easy German')],
- [R('es',15,'Diario','Scrivi 5-8 frasi su un tema e fattele correggere su HelloTalk','#diario','Apri il diario'),R('zh',15,'Ripasso settimana','Riguarda gli appunti e rifai le carte sbagliate','#ripasso','Apri il ripasso'),R('es',15,'Dreaming Spanish','Un video su un tema che ti interessa','https://www.dreamingspanish.com','Dreaming Spanish'),R('en',20,'Inglese tech','Un episodio di Hard Fork o Acquired')]
+ [R('zh',10,'Altre carte nuove','Alza di 5 le nuove al giorno solo per oggi, se il ripasso è a zero','#ripasso','Apri il ripasso'),R('es',15,'Dreaming Spanish','Un video «Intermediate» su un tema che ti interessa','https://www.dreaming.com','Dreaming Spanish'),R('de',10,'Easy German','Un episodio di strada con sottotitoli tedeschi','https://www.youtube.com/@EasyGerman','Easy German')],
+ [R('zh',10,'Diario in cinese','5 frasi con la grammatica della settimana','#diario','Apri il diario'),R('zh',10,'Riguarda la lezione','Ripeti la lezione di oggi a velocità 0,75 e fai shadowing','https://www.youtube.com/@ChineseZeroToHero/playlists','Chinese Zero to Hero'),R('zh',10,'Toni','Altre 20 parole di toni','#toni','Apri i toni'),R('es',15,'Xataka','Un video tech in spagnolo','https://www.youtube.com/@xataka','Xataka')],
+ [R('zh',15,'Mandarin Corner','Un video breve per principianti, solo ascolto','https://www.youtube.com/@MandarinCorner2','Mandarin Corner'),R('es',10,'Parlato','Un monologo di 2 minuti','#parlato','Apri il parlato'),R('zh',10,'Scrittura','Altri 5 caratteri','#scrittura','Apri la scrittura')],
+ [R('zh',10,'Ripasso in ascolto','Ripasso in modo «Ascoltare»','#ripasso','Apri il ripasso'),R('es',15,'Hoy Hablamos','Un episodio breve, poi riassumilo ad alta voce','https://www.hoyhablamos.com','Hoy Hablamos'),R('de',10,'Nicos Weg','Un episodio del corso gratuito DW','https://www.youtube.com/@dwlearngerman','DW Deutsch lernen')],
+ [R('zh',15,'Lezione HSK','Anticipa la prossima lezione di Chinese Zero to Hero','https://www.youtube.com/@ChineseZeroToHero/playlists','Chinese Zero to Hero'),R('es',10,'Carte di spagnolo','Ripasso del mazzo «frasi per parlare»','#ripasso','Apri il ripasso'),R('zh',10,'Toni','Altre 20 parole di toni','#toni','Apri i toni')],
+ [R('zh',15,'Mandarin Corner','Un video tech o di vita quotidiana, con sottotitoli','https://www.youtube.com/@MandarinCorner2','Mandarin Corner'),R('es',20,'Tandem extra','Una chiamata breve o messaggi vocali su HelloTalk'),R('de',15,'Easy German','Un episodio podcast nei momenti morti','https://www.easygerman.org/podcast','Easy German')],
+ [R('es',15,'Diario','Scrivi 5-8 frasi su un tema e fattele correggere su HelloTalk','#diario','Apri il diario'),R('zh',15,'Ripasso settimana','Riguarda gli appunti e rifai le carte sbagliate','#ripasso','Apri il ripasso'),R('es',15,'Dreaming Spanish','Un video su un tema che ti interessa','https://www.dreaming.com','Dreaming Spanish'),R('en',20,'Inglese tech','Un episodio di Hard Fork o Acquired','https://www.youtube.com/@hardfork','Hard Fork')]
 ];
+const CH={ // canali di ascolto, link verificati
+ zh:[['Chinese Zero to Hero','https://www.youtube.com/@ChineseZeroToHero/playlists'],['Mandarin Corner','https://www.youtube.com/@MandarinCorner2']],
+ es:[['Dreaming Spanish','https://www.dreaming.com'],['Español con Juan','https://www.youtube.com/@espanolconjuan'],['Hoy Hablamos','https://www.hoyhablamos.com'],['Xataka','https://www.youtube.com/@xataka']],
+ de:[['Easy German','https://www.youtube.com/@EasyGerman'],['Easy German Podcast','https://www.easygerman.org/podcast'],['DW Deutsch lernen','https://www.youtube.com/@dwlearngerman']],
+ en:[['Hard Fork','https://www.youtube.com/@hardfork'],['Acquired','https://www.acquired.fm']]
+};
+const chBtns=l=>CH[l].map(([n,u])=>`<a class="btn" href="${u}" target="_blank" rel="noopener">${esc(n)} ↗</a>`).join('');
 const PASS=['zh','zh','es','zh','de','zh','en'];
-const PASSHINT={zh:'Cinese: riascolta la lezione della settimana o Mandarin Corner',es:'Spagnolo: Xataka, Loop Infinito o Hoy Hablamos',de:'Tedesco: Easy German o DW "Langsam gesprochene Nachrichten"',en:'Inglese: un podcast tech (Hard Fork, Acquired, The Vergecast)'};
+const PASSHINT={zh:'Cinese: riascolta la lezione della settimana o un video di Mandarin Corner',es:'Spagnolo: Hoy Hablamos, Dreaming Spanish o Xataka',de:'Tedesco: Easy German o i video lenti di DW',en:'Inglese: un episodio di Hard Fork o Acquired'};
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0');
@@ -132,14 +139,29 @@ function renderToday(){
  $('weekbar').innerHTML=Object.keys(L).map(l=>by[l]?`<i style="width:${Math.min(100,by[l]/240*100)}%;background:${L[l].c}" title="${L[l].n}"></i>`:'').join('');
  const P=todayPlan(now);window._plan=P.items;
  $('why').innerHTML=P.why.length?'<h3>Perché oggi è diverso</h3>'+P.why.map(w=>`<p>${esc(w)}</p>`).join(''):'';$('why').hidden=!P.why.length;
- $('plan').innerHTML=P.items.map((a,i)=>{
+ const cx=window.STUDY?.ctx?.()||{};let t0=0,nDone=0;
+ const detail=a=>{ // cosa fare esattamente, con i contenuti di oggi
+  if(a.a==='Ripasso carte')return cx.zhDue||cx.zhNew?`Oggi: ${cx.zhDue||0} carte da ripassare e ${cx.zhNew||0} nuove del mazzo HSK 1.`:'Oggi non hai carte in scadenza: fai le nuove o ripassa in modo «Ascoltare».';
+  if(a.lesson)return`Oggi: lezione ${+S.meta.lesson||1} di Chinese Zero to Hero (HSK 1).`;
+  if(/^(Grammatica e frasi|Frasi)$/.test(a.a)){const r=window.STUDY?.rec?.('zh');return r?`Oggi: «${r}»${cx.gramDueZh?`, dopo le ${cx.gramDueZh} frasi da ripassare`:''}.`:''}
+  if(a.a==='Frasi spagnolo'){const r=window.STUDY?.rec?.('es');return r?`Oggi: «${r}».`:''}
+  if(a.a==='Caratteri a mano')return'Oggi: 5 caratteri delle parole che hai già visto.';
+  if(a.a==='Toni e pinyin')return'Oggi: 15-20 parole, riascoltando quelle sbagliate.';
+  return'';};
+ $('plan').innerHTML=`<ol class="lesson">${P.items.map((a,i)=>{
   const k='r'+dow+'-'+a.a.replace(/\W+/g,'');const auto={'Ripasso carte':'srs','Toni e pinyin':'toni','Caratteri a mano':'scrittura','Parlato':'parlato','Grammatica e frasi':'frasi','Frasi':'frasi','Frasi spagnolo':'frasi'}[a.a];const done=all.find(x=>x.d===td&&(x.k===k||(auto&&x.k===auto&&x.l===a.l)));
-  return `<div class="act"><span class="dot" style="background:${L[a.l].c}"></span><div><h3>${esc(a.a)} · ${L[a.l].n}</h3><p>${esc(a.h)}${a.u?` · <a href="${a.u}"${a.u[0]==='#'?'':' target="_blank" rel="noopener"'}>${esc(a.ul)}</a>`:''}</p>${STEPS[a.a]?`<details class="steps"><summary>Come si fa</summary><ol>${STEPS[a.a].map(x=>`<li>${esc(a.lesson&&/lezione indicata/.test(x)?x.replace('la lezione indicata','la lezione '+(+S.meta.lesson||1)):x)}</li>`).join('')}</ol></details>`:''}</div><button data-k="${k}" data-i="${i}" aria-pressed="${!!done}">${done?'Fatto':a.m+' min'}</button></div>`
- }).join('');
+  if(done)nDone++;const from=t0;t0+=a.m;const d=detail(a);
+  const steps=(STEPS[a.a]||[a.h]).map(x=>a.lesson&&/lezione indicata/.test(x)?x.replace('la lezione indicata','la lezione '+(+S.meta.lesson||1)):x);
+  return `<li class="ls${done?' done':''}"><div class="lh"><span class="lt">min ${from}–${t0}</span><h3><span class="dot" style="background:${L[a.l].c}"></span>${esc(a.a)} · ${L[a.l].n}</h3></div>
+   ${d?`<p class="today">${esc(d)}</p>`:''}<ol class="lsteps">${steps.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>
+   <div class="row">${a.u?`<a class="btn${done?'':' fill'}" href="${a.u}"${a.u[0]==='#'?'':' target="_blank" rel="noopener"'}>${a.u[0]==='#'?'Inizia':esc(a.ul)+' ↗'}</a>`:''}<button data-k="${k}" data-i="${i}" aria-pressed="${!!done}">${done?'✓ Fatto':'Segna fatto · '+a.m+' min'}</button></div></li>`}).join('')}</ol>`;
+ $('lesson-head').textContent=nDone===P.items.length?`Lezione completata: ${t0} minuti. Se hai tempo, guarda gli extra qui sotto.`:`${P.items.length} passi, ${t0} minuti. Falli in quest'ordine${nDone?`: ${nDone} di ${P.items.length} fatti`:''}.`;
  $('extra').innerHTML=EXTRA[dow].map((a,i)=>{const k='x'+dow+'-'+i,done=all.find(x=>x.d===td&&x.k===k);
   return `<div class="act"><span class="dot" style="background:${L[a.l].c}"></span><div><h3>${esc(a.a)} · ${L[a.l].n}</h3><p>${esc(a.h)}${a.u?` · <a href="${a.u}"${a.u[0]==='#'?'':' target="_blank" rel="noopener"'}>${esc(a.ul)}</a>`:''}</p></div><button data-x="${i}" aria-pressed="${!!done}">${done?'Fatto':'+'+a.m+' min'}</button></div>`}).join('');
  const pl=PASS[dow];
- $('passive-hint').textContent='Oggi: '+PASSHINT[pl]+'. Registra quanto hai ascoltato.';
+ $('passive-hint').textContent='Oggi: '+PASSHINT[pl]+'. Poi registra quanto hai ascoltato.';
+ $('passive-ch').innerHTML=chBtns(pl);
+ $('channels').innerHTML=Object.keys(CH).map(l=>`<div class="chl"><h3 style="color:${L[l].c}">${L[l].n}</h3><div class="row">${chBtns(l)}</div></div>`).join('');
  $('passive').innerHTML=[10,20,30].map(m=>`<button data-p="${pl}" data-m="${m}">+${m} min ${L[pl].n.toLowerCase()}</button>`).join('')+
   `<select id="p-other" aria-label="Altra lingua" style="width:auto">${Object.keys(L).map(l=>`<option value="${l}" ${l===pl?'selected':''}>${L[l].n}</option>`).join('')}</select>`;
 }
