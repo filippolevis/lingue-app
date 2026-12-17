@@ -289,6 +289,10 @@ render();
  let p=false;try{p=await navigator.storage?.persist?.()}catch(e){}
  const last=S.meta.lastBackup;
  sync.textContent='I dati sono salvati su questo dispositivo'+(p?' in modo persistente':'')+'. Fai un backup dal Registro una volta al mese'+(last?' (ultimo: '+last+')':'')+'.';
- if('serviceWorker' in navigator)try{await navigator.serviceWorker.register('sw.js')}catch(e){}
+ let reg=null;if('serviceWorker' in navigator)try{reg=await navigator.serviceWorker.register('sw.js',{updateViaCache:'none'})}catch(e){}
+ const APP_V='10';$('ver').textContent='Versione '+APP_V;
+ const check=async()=>{try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();if(j.v&&j.v!==APP_V)$('upd').hidden=false;reg?.update?.()}catch(e){}};
+ $('upd-go').addEventListener('click',async()=>{$('upd-go').textContent='Aggiorno…';try{const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)));await reg?.update?.()}catch(e){}location.reload()});
+ check();document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});
 })();
 }
