@@ -9,20 +9,22 @@ const L={
 const R=(l,m,a,h,u,ul)=>({l,m,a,h,u,ul});
 const ANKI=R('zh',10,'Ripasso carte','Le carte in scadenza e 10 nuove: i minuti si registrano da soli','#ripasso','Apri il ripasso');
 const DAYS=[
- [ANKI,R('zh',15,'Ripasso grammatica','I punti della settimana sulla Chinese Grammar Wiki','https://resources.allsetlearning.com/chinese/grammar/','Grammar Wiki'),R('zh',10,'Caratteri a mano','Scrittura guidata: 5 caratteri delle carte viste','#pratica','Apri la scrittura'),R('zh',10,'Mini-test','10 frasi della settimana: traduci dall\'italiano e controlla')],
- [ANKI,R('zh',20,'Lezione HSK','Una lezione di Chinese Zero to Hero, con pausa e ripetizione','https://www.youtube.com/@ChineseZeroToHero','YouTube')],
- [ANKI,R('zh',10,'Caratteri a mano','Scrittura guidata: 5 caratteri dalla lezione di lunedì','#pratica','Apri la scrittura'),R('es',10,'Shadowing','Ripeti in sovrapposizione 3 minuti di Español con Juan','https://www.youtube.com/@espanolconjuan','YouTube')],
+ [ANKI,R('zh',15,'Grammatica e frasi','Ripassa le frasi in scadenza, poi il punto consigliato','#frasi','Apri Frasi e grammatica'),R('zh',10,'Caratteri a mano','Scrittura guidata: 5 caratteri delle carte viste','#scrittura','Apri la scrittura'),R('zh',10,'Mini-test','10 frasi della settimana: traduci dall\'italiano e controlla')],
+ [ANKI,R('zh',15,'Lezione HSK','Una lezione di Chinese Zero to Hero, con pausa e ripetizione','https://www.youtube.com/@ChineseZeroToHero','YouTube'),R('zh',5,'Frasi','Costruisci 3-4 frasi con la grammatica della lezione','#frasi','Apri Frasi e grammatica')],
+ [ANKI,R('zh',10,'Caratteri a mano','Scrittura guidata: 5 caratteri dalla lezione di lunedì','#scrittura','Apri la scrittura'),R('es',10,'Shadowing','Ripeti in sovrapposizione 3 minuti di Español con Juan','https://www.youtube.com/@espanolconjuan','YouTube')],
  [ANKI,R('zh',20,'Input comprensibile','Un video di Mandarin Corner al tuo livello, prima senza poi con sottotitoli','https://www.youtube.com/@MandarinCorner2','YouTube')],
- [ANKI,R('es',20,'Parlato','Monologo registrato di 2 minuti su un tema tech, poi riascolta','#pratica','Apri il parlato')],
- [ANKI,R('zh',10,'Toni e pinyin','Allenamento toni: ascolta e scegli il pinyin giusto','#pratica','Apri i toni'),R('zh',10,'Lettura','Un testo breve graduato (Du Chinese gratis o Pleco)')],
+ [ANKI,R('es',15,'Parlato','Monologo registrato di 2 minuti su un tema tech, poi riascolta','#parlato','Apri il parlato'),R('es',5,'Frasi spagnolo','Un punto di grammatica spagnola: traduci e confronta','#frasi','Apri Frasi e grammatica')],
+ [ANKI,R('zh',10,'Toni e pinyin','Allenamento toni: ascolta e scegli il pinyin giusto','#toni','Apri i toni'),R('zh',10,'Lettura','Un testo breve graduato (Du Chinese gratis o Pleco)')],
  [ANKI,R('es',35,'Tandem','Videochiamata su Tandem o HelloTalk: metà in spagnolo, metà in italiano')]
 ];
 // Passi concreti per ogni attività ("Come si fa")
 const STEPS={
  'Ripasso carte':['Apri Ripasso e fai prima tutte le carte in scadenza.','Poi le nuove: per ognuna leggi ad alta voce e premi Ascolta.','Sii onesto: «Di nuovo» se hai esitato più di 3 secondi.','Fermati a 10 minuti anche se restano carte: tornano domani.'],
  'Lezione HSK':['Apri Chinese Zero to Hero su YouTube e cerca la lezione indicata (playlist HSK 1).','Guardala una volta senza fermarti.','Riguardala mettendo in pausa a ogni frase e ripeti ad alta voce.','Scrivi 3-5 parole nuove: le trovi già nel mazzo HSK 1 o le aggiungi con Importa carte.'],
- 'Ripasso grammatica':['Apri la Chinese Grammar Wiki, livello A1.','Rileggi i punti visti nelle lezioni della settimana.','Per ogni punto scrivi 2 frasi tue su temi tech (puoi digitarle in pinyin).'],
- 'Caratteri a mano':['Apri Pratica › Scrittura.','Fai 5 caratteri: ognuno finché lo scrivi senza errori.','Se sbagli l\'ordine dei tratti, premi «Mostra i tratti» e rifallo.'],
+ 'Grammatica e frasi':['Apri Pratica › Frasi e grammatica, lingua cinese.','Prima premi «Ripassa le frasi in scadenza», se c\'è.','Poi apri il punto consigliato: leggi la spiegazione, ascolta gli esempi.','Costruisci le frasi: all\'inizio riordini le parole, poi le scrivi da solo.','Per approfondire un punto: Chinese Grammar Wiki, livello A1.'],
+ 'Frasi':['Apri Pratica › Frasi e grammatica.','Scegli il punto più vicino a quello che hai visto nella lezione (o il consigliato).','Fai 3-4 frasi. Se sbagli, leggi bene la soluzione e ascoltala.'],
+ 'Frasi spagnolo':['Apri Pratica › Frasi e grammatica e scegli spagnolo.','Fai il punto consigliato: traduci, poi confronta con la soluzione.','Se la tua frase è diversa ma corretta, premi «Il mio era giusto».'],
+ 'Caratteri a mano':['Apri Pratica › Caratteri.','Fai 5 caratteri: ognuno finché lo scrivi senza errori.','Se sbagli l\'ordine dei tratti, premi «Mostra i tratti» e rifallo.'],
  'Mini-test':['Prendi 10 frasi dalle lezioni della settimana.','Coprile, guarda solo l\'italiano e dille in cinese ad alta voce.','Controlla e segna in Test quante ne hai fatte giuste (es. 7/10).'],
  'Input comprensibile':['Apri Mandarin Corner e scegli un video «beginner» o «HSK 1-2» di 5-10 minuti.','Prima visione senza sottotitoli: capisci il senso, non ogni parola.','Seconda visione con sottotitoli cinesi e pinyin.','Una parola utile? Aggiungila al ripasso.'],
  'Shadowing':['Apri un video di Español con Juan.','Scegli 3 minuti e ripeti in sovrapposizione, mezzo secondo dopo di lui.','Imita ritmo e intonazione, non solo le parole. Rifallo 2-3 volte.'],
@@ -35,12 +37,12 @@ const STEPS={
 // Se hai tempo extra: in ordine di utilità
 const EXTRA=[
  [R('zh',10,'Altre carte nuove','Alza di 5 le nuove al giorno solo per oggi, se il ripasso è a zero','#ripasso','Apri il ripasso'),R('es',15,'Dreaming Spanish','Un video «Intermediate» su un tema che ti interessa','https://www.dreamingspanish.com','Dreaming Spanish'),R('de',10,'Easy German','Un episodio di strada con sottotitoli tedeschi','https://www.youtube.com/@EasyGerman','YouTube')],
- [R('zh',10,'Riguarda la lezione','Ripeti la lezione di oggi a velocità 0,75 e fai shadowing','https://www.youtube.com/@ChineseZeroToHero','YouTube'),R('zh',10,'Toni','Altre 20 parole di toni','#pratica','Apri i toni'),R('es',15,'Xataka o Loop Infinito','Un episodio tech in spagnolo','https://www.youtube.com/@xataka','YouTube')],
- [R('zh',15,'Mandarin Corner','Un video breve per principianti, solo ascolto','https://www.youtube.com/@MandarinCorner2','YouTube'),R('es',10,'Parlato','Un monologo di 2 minuti','#pratica','Apri il parlato'),R('zh',10,'Scrittura','Altri 5 caratteri','#pratica','Apri la scrittura')],
+ [R('zh',10,'Diario in cinese','5 frasi con la grammatica della settimana','#diario','Apri il diario'),R('zh',10,'Riguarda la lezione','Ripeti la lezione di oggi a velocità 0,75 e fai shadowing','https://www.youtube.com/@ChineseZeroToHero','YouTube'),R('zh',10,'Toni','Altre 20 parole di toni','#toni','Apri i toni'),R('es',15,'Xataka o Loop Infinito','Un episodio tech in spagnolo','https://www.youtube.com/@xataka','YouTube')],
+ [R('zh',15,'Mandarin Corner','Un video breve per principianti, solo ascolto','https://www.youtube.com/@MandarinCorner2','YouTube'),R('es',10,'Parlato','Un monologo di 2 minuti','#parlato','Apri il parlato'),R('zh',10,'Scrittura','Altri 5 caratteri','#scrittura','Apri la scrittura')],
  [R('zh',10,'Ripasso in ascolto','Ripasso in modo «Ascoltare»','#ripasso','Apri il ripasso'),R('es',15,'Hoy Hablamos','Un episodio breve, poi riassumilo ad alta voce','https://www.hoyhablamos.com','Hoy Hablamos'),R('de',10,'Nicos Weg','Un episodio del corso gratuito DW','https://learngerman.dw.com','DW')],
- [R('zh',15,'Lezione HSK','Anticipa la prossima lezione di Chinese Zero to Hero','https://www.youtube.com/@ChineseZeroToHero','YouTube'),R('es',10,'Carte di spagnolo','Ripasso del mazzo «frasi per parlare»','#ripasso','Apri il ripasso'),R('zh',10,'Toni','Altre 20 parole di toni','#pratica','Apri i toni')],
+ [R('zh',15,'Lezione HSK','Anticipa la prossima lezione di Chinese Zero to Hero','https://www.youtube.com/@ChineseZeroToHero','YouTube'),R('es',10,'Carte di spagnolo','Ripasso del mazzo «frasi per parlare»','#ripasso','Apri il ripasso'),R('zh',10,'Toni','Altre 20 parole di toni','#toni','Apri i toni')],
  [R('zh',15,'Mandarin Corner','Un video tech o di vita quotidiana, con sottotitoli','https://www.youtube.com/@MandarinCorner2','YouTube'),R('es',20,'Tandem extra','Una chiamata breve o messaggi vocali su HelloTalk'),R('de',15,'Easy German','Un episodio podcast nei momenti morti','https://www.easygerman.org/podcast','Easy German')],
- [R('zh',15,'Ripasso settimana','Riguarda gli appunti e rifai le carte sbagliate','#ripasso','Apri il ripasso'),R('es',15,'Dreaming Spanish','Un video su un tema che ti interessa','https://www.dreamingspanish.com','Dreaming Spanish'),R('en',20,'Inglese tech','Un episodio di Hard Fork o Acquired')]
+ [R('es',15,'Diario','Scrivi 5-8 frasi su un tema e fattele correggere su HelloTalk','#diario','Apri il diario'),R('zh',15,'Ripasso settimana','Riguarda gli appunti e rifai le carte sbagliate','#ripasso','Apri il ripasso'),R('es',15,'Dreaming Spanish','Un video su un tema che ti interessa','https://www.dreamingspanish.com','Dreaming Spanish'),R('en',20,'Inglese tech','Un episodio di Hard Fork o Acquired')]
 ];
 const PASS=['zh','zh','es','zh','de','zh','en'];
 const PASSHINT={zh:'Cinese: riascolta la lezione della settimana o Mandarin Corner',es:'Spagnolo: Xataka, Loop Infinito o Hoy Hablamos',de:'Tedesco: Easy German o DW "Langsam gesprochene Nachrichten"',en:'Inglese: un podcast tech (Hard Fork, Acquired, The Vergecast)'};
@@ -101,7 +103,7 @@ function todayPlan(now){
  const mon=monday(now),all=logs();let exp=0;
  for(let d=new Date(mon);ymd(d)<td;d.setDate(d.getDate()+1))DAYS[d.getDay()].forEach(a=>{if(a.l==='es')exp+=a.m});
  const esDone=all.filter(x=>x.l==='es'&&x.t==='a'&&x.d>=ymd(mon)&&x.d<td).reduce((s,x)=>s+x.m,0);
- if(exp-esDone>=20&&!items.some(a=>a.l==='es')){const c=take(10);if(c){items.push(R('es',c.m,'Recupero spagnolo','Shadowing o un vocale su HelloTalk: 10 minuti','#pratica','Apri il parlato'));why.push(`Lo spagnolo è indietro di ${Math.round(exp-esDone)} minuti questa settimana: ${c.m} minuti di recupero (presi da «${c.a}»).`)}}
+ if(exp-esDone>=20&&!items.some(a=>a.l==='es')){const c=take(10);if(c){items.push(R('es',c.m,'Recupero spagnolo','Shadowing o un vocale su HelloTalk: 10 minuti','#parlato','Apri il parlato'));why.push(`Lo spagnolo è indietro di ${Math.round(exp-esDone)} minuti questa settimana: ${c.m} minuti di recupero (presi da «${c.a}»).`)}}
  // 2. carte accumulate
  const due=cx.zhDue||0,srs=items.find(a=>a.a==='Ripasso carte');
  if(srs&&due>=cx.backlog){const c=take(10);if(c)srs.m+=c.m;why.push(`Hai ${due} carte di cinese da ripassare: ${c?`oggi ${c.m} minuti in più di ripasso (presi da «${c.a}») e `:''}nessuna carta nuova finché non scendi sotto ${cx.backlog}.`)
@@ -109,7 +111,7 @@ function todayPlan(now){
  else if(srs&&due===0&&cx.zhNew===0&&cx.zhSeen)srs.h='Nessuna carta in scadenza: ripassa le difficili o importa un mazzo nuovo';
  // 3. toni
  if(cx.toneN>=10&&cx.toneAcc<0.7&&!items.some(a=>a.a==='Toni e pinyin')){
-  const c=take(5);if(c){items.push(R('zh',c.m,'Toni e pinyin','Esercizio extra sui toni','#pratica','Apri i toni'));why.push(`Nei toni sei al ${Math.round(cx.toneAcc*100)}% nelle ultime ${cx.toneN} risposte: ${c.m} minuti di toni in più (presi da «${c.a}»).`)}}
+  const c=take(5);if(c){items.push(R('zh',c.m,'Toni e pinyin','Esercizio extra sui toni','#toni','Apri i toni'));why.push(`Nei toni sei al ${Math.round(cx.toneAcc*100)}% nelle ultime ${cx.toneN} risposte: ${c.m} minuti di toni in più (presi da «${c.a}»).`)}}
  else if(cx.toneN>=20&&cx.toneAcc>=0.9){const t=items.find(a=>a.a==='Toni e pinyin'),r=items.find(a=>a.a==='Lettura');if(t&&r&&t.m>5){t.m-=5;r.m+=5;why.push(`Nei toni sei al ${Math.round(cx.toneAcc*100)}%: meno toni e più lettura.`)}}
  // 5. giorni saltati
  const y=new Date(now);y.setDate(y.getDate()-1);
@@ -131,7 +133,7 @@ function renderToday(){
  const P=todayPlan(now);window._plan=P.items;
  $('why').innerHTML=P.why.length?'<h3>Perché oggi è diverso</h3>'+P.why.map(w=>`<p>${esc(w)}</p>`).join(''):'';$('why').hidden=!P.why.length;
  $('plan').innerHTML=P.items.map((a,i)=>{
-  const k='r'+dow+'-'+a.a.replace(/\W+/g,'');const auto={'Ripasso carte':'srs','Toni e pinyin':'toni','Caratteri a mano':'scrittura','Parlato':'parlato'}[a.a];const done=all.find(x=>x.d===td&&(x.k===k||(auto&&x.k===auto&&x.l===a.l)));
+  const k='r'+dow+'-'+a.a.replace(/\W+/g,'');const auto={'Ripasso carte':'srs','Toni e pinyin':'toni','Caratteri a mano':'scrittura','Parlato':'parlato','Grammatica e frasi':'frasi','Frasi':'frasi','Frasi spagnolo':'frasi'}[a.a];const done=all.find(x=>x.d===td&&(x.k===k||(auto&&x.k===auto&&x.l===a.l)));
   return `<div class="act"><span class="dot" style="background:${L[a.l].c}"></span><div><h3>${esc(a.a)} · ${L[a.l].n}</h3><p>${esc(a.h)}${a.u?` · <a href="${a.u}"${a.u[0]==='#'?'':' target="_blank" rel="noopener"'}>${esc(a.ul)}</a>`:''}</p>${STEPS[a.a]?`<details class="steps"><summary>Come si fa</summary><ol>${STEPS[a.a].map(x=>`<li>${esc(a.lesson&&/lezione indicata/.test(x)?x.replace('la lezione indicata','la lezione '+(+S.meta.lesson||1)):x)}</li>`).join('')}</ol></details>`:''}</div><button data-k="${k}" data-i="${i}" aria-pressed="${!!done}">${done?'Fatto':a.m+' min'}</button></div>`
  }).join('');
  $('extra').innerHTML=EXTRA[dow].map((a,i)=>{const k='x'+dow+'-'+i,done=all.find(x=>x.d===td&&x.k===k);
@@ -183,7 +185,8 @@ $('l-l').innerHTML=opts;$('t-l').innerHTML=opts;
 $('l-d').value=ymd(new Date());$('t-d').value=ymd(new Date());
 
 function route(){
- const v=(location.hash.slice(1))||'oggi';const ok=['oggi','ripasso','pratica','progressi','registro','test'].includes(v)?v:'oggi';
+ let v=(location.hash.slice(1))||'oggi';
+ if(['frasi','toni','scrittura','parlato','diario'].includes(v)){window._pmode=v;v='pratica'}const ok=['oggi','ripasso','pratica','progressi','registro','test'].includes(v)?v:'oggi';
  for(const s of['oggi','ripasso','pratica','progressi','registro','test'])$('v-'+s).hidden=s!==ok;
  document.querySelectorAll('#nav a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+ok));
  window.dispatchEvent(new CustomEvent('view',{detail:ok}));

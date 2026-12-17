@@ -78,6 +78,12 @@ th{color:var(--mut);font-weight:500;font-size:14px}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:15px;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.on{opacity:1}
 [hidden]{display:none!important}
+.gp{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.gp h3{font-size:18px}.gp p{margin:2px 0 0;font-size:14px;color:var(--mut)}.gp .tag{font-size:12px;color:#fff;background:var(--es);border-radius:6px;padding:1px 6px;margin-left:6px;font-family:Inter,sans-serif}
+.expl{background:var(--soft);border-radius:12px;padding:14px;margin:12px 0}.expl p{margin:0 0 8px}.exs{display:grid;gap:6px}.exs div{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}.exs b{font-weight:500;font-size:18px}
+.tok{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;min-height:52px;margin:8px 0}.tok button{font-size:20px;min-width:44px;padding:6px 10px}.built{border-bottom:2px solid var(--line);min-height:52px}
+.verdict{border-radius:12px;padding:12px;margin-top:10px;text-align:left}.verdict.ok{background:color-mix(in srgb,var(--de) 18%,transparent)}.verdict.no{background:color-mix(in srgb,var(--zh) 14%,transparent)}
+.chk label{display:flex;gap:8px;align-items:center;color:var(--ink);font-size:15px;min-height:36px}.chk input{width:22px;height:22px;min-height:0}
+.diary{border-top:1px solid var(--line);padding:10px 0}.diary p{margin:4px 0;white-space:pre-wrap}
 .steps{margin-top:6px}.steps summary{min-height:36px;font-size:14px;color:var(--acc)}.steps ol{margin:4px 0 0;padding-left:20px;font-size:15px;color:var(--ink)}.steps li{margin:3px 0}
 .why{border-left:4px solid var(--es);background:var(--soft);padding:12px 14px;border-radius:0 12px 12px 0;margin:8px 0 4px}.why h3{font-size:18px;margin-bottom:4px}.why p{margin:4px 0;font-size:15px}
 .card{border:1.5px solid var(--line);border-radius:16px;padding:22px 18px;margin:16px 0;text-align:center;min-height:180px;display:grid;place-content:center;gap:8px}
@@ -165,7 +171,7 @@ summary{cursor:pointer;font-weight:500;min-height:44px;display:flex;align-items:
 </section>
 
 <section id="v-pratica" hidden>
-<div class="seg" id="pmode"><button data-p="toni" aria-pressed="true">Toni</button><button data-p="scrittura">Scrittura</button><button data-p="parlato">Parlato</button></div>
+<div class="seg" id="pmode"><button data-p="frasi">Frasi e grammatica</button><button data-p="toni" aria-pressed="true">Toni</button><button data-p="scrittura">Caratteri</button><button data-p="parlato">Parlato</button><button data-p="diario">Diario</button></div>
 
 <div id="p-toni">
 <h2>Quale tono hai sentito?</h2>
@@ -182,6 +188,29 @@ summary{cursor:pointer;font-weight:500;min-height:44px;display:flex;align-items:
 <div class="writer" id="w-draw"></div>
 <div class="row"><button id="w-anim">Mostra i tratti</button><button id="w-again">Ricomincia</button><button class="fill" id="w-next">Prossimo carattere</button></div>
 <p class="meta" id="w-score"></p>
+</div>
+
+<div id="p-frasi" hidden>
+<div class="row" style="margin-top:16px;align-items:end">
+<label style="flex:0 1 160px">Lingua<select id="g-lang"><option value="zh">Cinese</option><option value="es">Spagnolo</option><option value="de">Tedesco</option></select></label>
+<button class="fill" id="g-review">Ripassa le frasi in scadenza</button>
+</div>
+<p class="meta" id="g-sum"></p>
+<div id="g-list"></div>
+<div id="g-point" hidden></div>
+</div>
+
+<div id="p-diario" hidden>
+<h2>Diario: scrivi tu</h2>
+<p class="meta">5-8 frasi su un tema. Rileggi con la lista di controllo, poi incolla il testo su HelloTalk (sezione Momenti) per farti correggere da madrelingua, gratis.</p>
+<label style="max-width:240px">Lingua<select id="dw-lang"><option value="zh">Cinese</option><option value="es">Spagnolo</option><option value="de">Tedesco</option><option value="en">Inglese</option></select></label>
+<div class="card" id="dw-topic" style="min-height:0;text-align:left"></div>
+<div class="row"><button id="dw-new">Altro tema</button></div>
+<label style="margin-top:12px">Il tuo testo<textarea id="dw-text" style="font-family:inherit;font-size:17px;min-height:180px"></textarea></label>
+<div id="dw-check"></div>
+<div class="row" style="margin-top:8px"><button class="fill" id="dw-save">Salva nel diario</button><button id="dw-copy">Copia il testo</button></div>
+<h3 style="margin-top:24px">Testi salvati</h3>
+<div id="dw-list"></div>
 </div>
 
 <div id="p-parlato" hidden>
@@ -235,6 +264,7 @@ summary{cursor:pointer;font-weight:500;min-height:44px;display:flex;align-items:
 
 <script src="vendor/hanzi-writer.min.js" defer></script>
 <script src="data/decks.js"></script>
+<script src="data/grammar.js"></script>
 <script src="js/app.js"></script>
 <script src="js/study.js"></script>
 </body>

@@ -1,7 +1,7 @@
 // Cache per l'uso offline. Cambia VERSION quando aggiorni l'app.
-const VERSION = 'lingue-v6';
+const VERSION = 'lingue-v7';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png',
-  './js/app.js', './js/study.js', './data/decks.js', './vendor/hanzi-writer.min.js'];
+  './js/app.js', './js/study.js', './data/decks.js', './data/grammar.js', './vendor/hanzi-writer.min.js'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));

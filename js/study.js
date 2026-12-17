@@ -46,7 +46,7 @@ function timer(k, label) {
     stop() { this.tick(); last = 0; flush(); }
   };
 }
-const T = { srs: timer('srs', 'Ripasso carte'), toni: timer('toni', 'Toni e pinyin'), scrittura: timer('scrittura', 'Caratteri a mano'), parlato: timer('parlato', 'Parlato') };
+const T = { frasi: timer('frasi', 'Frasi e grammatica'), diario: timer('diario', 'Diario'), srs: timer('srs', 'Ripasso carte'), toni: timer('toni', 'Toni e pinyin'), scrittura: timer('scrittura', 'Caratteri a mano'), parlato: timer('parlato', 'Parlato') };
 const stopAll = () => Object.values(T).forEach(t => t.stop());
 document.addEventListener('visibilitychange', () => { if (document.hidden) stopAll(); });
 addEventListener('pagehide', stopAll);
@@ -300,14 +300,125 @@ $('sp-rate').addEventListener('click', e => {
   $('sp-rate').hidden = true; A.toast('Voto salvato nei Test');
 });
 
+// ---------- frasi e grammatica ----------
+const G = () => window.GRAMMAR || [];
+const gkey = (p, i) => p.id + ':' + i;
+const norm = (x, lang) => { let t = String(x).toLowerCase().normalize('NFC').replace(/[\s.,!?¿¡;:'"«»“”。，！？、：；（）()\-]/g, ''); return t; };
+const plain = t => t.split(' ').join('').replace(/\s+([,.?!])/g, '$1');
+function gState(p) {
+  const now = Date.now(); let seen = 0, due = 0, ok = 0;
+  p.q.forEach((q, i) => { const s = SR.gram?.[gkey(p, i)]; if (s) { seen++; if (s.due <= now) due++; if (s.ivl >= 1) ok++; } });
+  return { seen, due, ok, n: p.q.length };
+}
+function gDueAll(lang) { const now = Date.now(), out = []; G().filter(p => p.lang === lang).forEach(p => p.q.forEach((q, i) => { const s = SR.gram?.[gkey(p, i)]; if (s && s.due <= now) out.push({ p, i }); })); return out; }
+function gList() {
+  const lang = $('g-lang').value, pts = G().filter(p => p.lang === lang);
+  const rec = pts.find(p => { const st = gState(p); return st.seen < st.n || st.due; });
+  const due = gDueAll(lang).length;
+  $('g-sum').textContent = due ? `${due} frasi da ripassare.` : 'Nessuna frase in scadenza. Prosegui con il punto consigliato.';
+  $('g-review').hidden = !due;
+  $('g-list').innerHTML = pts.map(p => { const st = gState(p); return `<div class="gp"><div><h3>${esc(p.t)}${p === rec ? '<span class="tag">consigliato</span>' : ''}</h3><p>${st.ok}/${st.n} frasi imparate${st.due ? ` · ${st.due} da ripassare` : ''}</p></div><button data-gp="${esc(p.id)}"${p === rec ? ' class="fill"' : ''}>${st.seen ? 'Continua' : 'Inizia'}</button></div>`; }).join('');
+  $('g-list').hidden = false; $('g-point').hidden = true; $('g-sum').hidden = false; $('g-lang').closest('.row').hidden = false;
+}
+let gs = null; // sessione: {p, queue:[i], cur, mode, built}
+const shuffle = a => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } if (b.length > 1 && b.join() === a.join()) [b[0], b[1]] = [b[1], b[0]]; return b; };
+function gOpen(p, queue, review) {
+  gs = { p, queue, review, done: 0, okN: 0 };
+  $('g-list').hidden = true; $('g-point').hidden = false; $('g-sum').hidden = true; $('g-lang').closest('.row').hidden = true;
+  const lang = p.lang;
+  $('g-point').innerHTML = `<div class="row" style="justify-content:space-between;margin-top:12px"><button id="g-back">‹ Tutti i punti</button><span class="meta" id="g-prog"></span></div>
+   ${review ? '<h2>Ripasso delle frasi</h2>' : `<h2>${esc(p.t)}</h2><div class="expl"><p>${esc(p.x)}</p><div class="exs">${p.ex.map(e => `<div><b>${esc(e[0])}</b>${e[1] ? `<span class="py" style="font-size:16px">${esc(e[1])}</span>` : ''}<span class="meta" style="margin:0">${esc(e[2])}</span><button class="ghost" data-gsay="${esc(e[0])}" data-gl="${lang}" style="min-height:36px;padding:4px 10px">Ascolta</button></div>`).join('')}</div></div>`}
+   <div id="g-ex"></div>`;
+  gNext();
+}
+function gNext() {
+  if (!gs.queue.length) {
+    $('g-ex').innerHTML = `<div class="card"><h3>Fatto: ${gs.okN} giuste su ${gs.done}</h3><p class="meta">Le frasi sbagliate tornano presto nel ripasso. ${gs.review ? '' : 'Domani continua con il punto consigliato.'}</p><div class="cardlinks"><button class="fill" id="g-back2">Tutti i punti</button></div></div>`;
+    T.frasi.stop(); return;
+  }
+  const item = gs.queue[0], p = item.p || gs.p, i = item.i ?? item, q = p.q[i], zh = p.lang === 'zh';
+  const s = SR.gram?.[gkey(p, i)];
+  gs.cur = { p, i, q }; gs.built = [];
+  gs.mode = zh && (!s || s.ivl < 3) ? 'order' : 'type';  // cinese: prima riordina, poi scrivi
+  $('g-prog').textContent = `${gs.done + 1} di ${gs.done + gs.queue.length}`;
+  $('g-ex').innerHTML = `<div class="card" style="min-height:0"><p class="meta">${gs.review ? esc(p.t) + ' · ' : ''}${gs.mode === 'order' ? 'Metti in ordine le parole' : (zh ? 'Scrivi in cinese (caratteri o pinyin con la tastiera cinese)' : 'Traduci')}</p><div class="mean" style="font-size:21px">${esc(q.it)}</div></div>
+   ${gs.mode === 'order' ? `<div class="tok built" id="g-built"></div><div class="tok" id="g-pool">${shuffle(q.t.split(' ').filter(w => w !== '，')).map((w, k) => `<button data-tk="${k}">${esc(w)}</button>`).join('')}</div>`
+     : `<input id="g-in" autocomplete="off" autocapitalize="off" spellcheck="false" lang="${p.lang}" placeholder="La tua frase">`}
+   <div class="row" style="margin-top:10px"><button class="fill" id="g-check">Controlla</button><button class="ghost" id="g-skip">Non lo so</button></div><div id="g-res"></div>`;
+  if (gs.mode === 'type') setTimeout(() => $('g-in')?.focus(), 50);
+  T.frasi.tick(p.lang);
+}
+function gCheck(skip) {
+  if (!gs?.cur || gs.cur.checked) return;
+  const { p, i, q } = gs.cur, zh = p.lang === 'zh';
+  const ans = skip ? '' : gs.mode === 'order' ? gs.built.map(b => b.w).join('') : ($('g-in').value || '');
+  const sols = [q.t, ...(q.alt || [])];
+  const ok = !!ans && sols.some(x => norm(zh ? plain(x) : x) === norm(ans));
+  gs.cur.checked = true; T.frasi.tick(p.lang);
+  const model = zh ? plain(q.t) + '。' : q.t;
+  $('g-res').innerHTML = `<div class="verdict ${ok ? 'ok' : 'no'}"><b>${ok ? 'Giusto!' : skip ? 'Ecco la soluzione' : 'Non coincide con la soluzione modello'}</b>
+   ${!ok && ans ? `<p style="margin:6px 0">Tu: ${esc(ans)}</p>` : ''}<p style="margin:6px 0;font-size:19px">${esc(model)}</p>${q.py ? `<p class="py" style="font-size:16px;margin:0">${esc(q.py)}</p>` : ''}
+   ${q.alt?.length ? `<p class="meta">Accettate anche: ${q.alt.map(a => esc(zh ? plain(a) : a)).join(' · ')}</p>` : ''}
+   <div class="row" style="margin-top:8px"><button data-gsay="${esc(zh ? plain(q.t) : q.t)}" data-gl="${p.lang}">Ascolta</button>
+   ${ok ? `<button class="fill" data-gg="2">Avanti</button><button data-gg="3">Facile</button>` : `${ans ? '<button data-gg="2">Il mio era giusto</button>' : ''}<button class="fill" data-gg="0">Avanti (la rivedo)</button>`}</div></div>`;
+  $('g-check').hidden = true; $('g-skip').hidden = true;
+  say(zh ? plain(q.t) : q.t, TTS[p.lang]);
+}
+function gGrade(g) {
+  const { p, i } = gs.cur; SR.gram = SR.gram || {};
+  SR.gram[gkey(p, i)] = sched(SR.gram[gkey(p, i)], g, Date.now()); save();
+  gs.done++; if (g >= 2) gs.okN++;
+  const head = gs.queue.shift(); if (g === 0) gs.queue.push(head);  // la sbagliata torna in fondo alla sessione
+  gNext(); A.render();
+}
+$('g-lang').addEventListener('change', gList);
+$('g-review').addEventListener('click', () => { const l = gDueAll($('g-lang').value); if (l.length) gOpen(l[0].p, l.slice(0, 15), true); });
+$('g-list').addEventListener('click', e => { const b = e.target.closest('[data-gp]'); if (!b) return; const p = G().find(x => x.id === b.dataset.gp);
+  const now = Date.now(); const q = p.q.map((_, i) => i).filter(i => { const s = SR.gram?.[gkey(p, i)]; return !s || s.due <= now; });
+  gOpen(p, q.length ? q : p.q.map((_, i) => i), false); });
+$('g-point').addEventListener('click', e => {
+  const t = e.target;
+  if (t.closest('#g-back') || t.closest('#g-back2')) { T.frasi.stop(); return gList(); }
+  if (t.closest('[data-gsay]')) { const b = t.closest('[data-gsay]'); return say(b.dataset.gsay, TTS[b.dataset.gl]); }
+  if (t.closest('#g-check')) return gCheck(false);
+  if (t.closest('#g-skip')) return gCheck(true);
+  const g = t.closest('[data-gg]'); if (g) return gGrade(+g.dataset.gg);
+  const tk = t.closest('#g-pool [data-tk]'); if (tk && !gs.cur.checked) { gs.built.push({ w: tk.textContent, el: tk }); tk.remove(); $('g-built').append(tk); return; }
+  const bk = t.closest('#g-built [data-tk]'); if (bk && !gs.cur.checked) { gs.built = gs.built.filter(x => x.el !== bk); bk.remove(); $('g-pool').append(bk); }
+});
+$('g-point').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'g-in') { e.preventDefault(); gCheck(false); } });
+
+// ---------- diario ----------
+let dwTopic = '';
+function dwRender() {
+  const l = $('dw-lang').value, t = (window.WRITING || {})[l] || [];
+  if (!dwTopic || !t.includes(dwTopic)) dwTopic = t[Math.floor(Math.random() * t.length)] || '';
+  $('dw-topic').innerHTML = `<div class="mean">${esc(dwTopic)}</div>`;
+  $('dw-check').innerHTML = `<div class="chk"><p class="meta" style="margin:10px 0 4px">Prima di salvare, controlla:</p>${((window.WRITING_CHECK || {})[l] || []).map((c, i) => `<label><input type="checkbox" id="dwc-${i}">${esc(c)}</label>`).join('')}</div>`;
+  const list = (SR.diary || []).slice().reverse().slice(0, 10);
+  $('dw-list').innerHTML = list.length ? list.map(d => `<div class="diary"><p class="meta">${esc(d.d)} · ${esc(A.L[d.l]?.n || d.l)} · ${esc(d.p)}</p><p>${esc(d.x)}</p></div>`).join('') : '<p class="meta">Ancora nessun testo.</p>';
+}
+$('dw-lang').addEventListener('change', () => { dwTopic = ''; dwRender(); });
+$('dw-new').addEventListener('click', () => { const t = WRITING[$('dw-lang').value]; let n = dwTopic; for (let k = 0; k < 10 && n === dwTopic; k++) n = t[Math.floor(Math.random() * t.length)]; dwTopic = n; dwRender(); });
+$('dw-text').addEventListener('input', () => T.diario.tick($('dw-lang').value));
+$('dw-save').addEventListener('click', () => {
+  const x = $('dw-text').value.trim(); if (!x) return A.toast('Scrivi qualcosa prima di salvare');
+  SR.diary = [...(SR.diary || []), { d: A.ymd(new Date()), l: $('dw-lang').value, p: dwTopic, x: x.slice(0, 5000) }]; save();
+  T.diario.tick($('dw-lang').value); T.diario.stop(); $('dw-text').value = ''; A.toast('Salvato. Ora incollalo su HelloTalk per le correzioni'); dwRender();
+});
+$('dw-copy').addEventListener('click', async () => { try { await navigator.clipboard.writeText($('dw-text').value); A.toast('Testo copiato'); } catch (e) { A.toast('Copia non riuscita: seleziona il testo e copia'); } });
+
 // ---------- pratica: selettore ----------
-let pmode = 'toni';
+let pmode = 'frasi';
 function openPractice() {
-  for (const m of ['toni', 'scrittura', 'parlato']) $('p-' + m).hidden = m !== pmode;
+  if (window._pmode) { pmode = window._pmode; window._pmode = null; }
+  for (const m of ['frasi', 'toni', 'scrittura', 'parlato', 'diario']) $('p-' + m).hidden = m !== pmode;
   document.querySelectorAll('#pmode button').forEach(b => b.setAttribute('aria-pressed', b.dataset.p === pmode));
   if (pmode === 'toni' && !tq) toneNext();
   if (pmode === 'scrittura' && !wq) setTimeout(writeNext, 50);
   if (pmode === 'parlato' && !$('sp-topic').innerHTML) topic();
+  if (pmode === 'frasi' && $('g-point').hidden) gList();
+  if (pmode === 'diario') dwRender();
 }
 $('pmode').addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (!b) return; stopAll(); pmode = b.dataset.p; openPractice(); });
 
@@ -316,7 +427,7 @@ window.STUDY = {
   ctx: () => {
     const zh = decks().filter(d => d.lang === 'zh'); const h = SR.toneHist || [];
     return { backlog: BACKLOG, zhDue: zh.reduce((s, d) => s + dueCount(d), 0), zhNew: zh.reduce((s, d) => s + counts(d).left, 0),
-      zhSeen: zh.some(d => d.cards.some(c => SR.cards[cid(d, c)])), toneN: h.length, toneAcc: h.length ? h.reduce((a, b) => a + b, 0) / h.length : 1 };
+      zhSeen: zh.some(d => d.cards.some(c => SR.cards[cid(d, c)])), toneN: h.length, gramDue: ['zh','es','de'].reduce((s, l) => s + gDueAll(l).length, 0), toneAcc: h.length ? h.reduce((a, b) => a + b, 0) / h.length : 1 };
   },
   export: () => ({ srs: SR, decks: CUSTOM }),
   import: x => { if (x && typeof x === 'object') { if (x.srs && x.srs.cards) SR = Object.assign(SR, x.srs); if (Array.isArray(x.decks)) { const ids = new Set(CUSTOM.map(d => d.id)); x.decks.forEach(d => { if (d && d.id && Array.isArray(d.cards) && !ids.has(d.id)) CUSTOM.push(d); }); } save(); deckOptions(); A.render(); } }
@@ -325,5 +436,5 @@ window.STUDY = {
 deckOptions();
 A.render();
 if (location.hash === '#ripasso') startSession();
-if (location.hash === '#pratica') openPractice();
+if (location.hash === '#pratica' || window._pmode) openPractice();
 }
