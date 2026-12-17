@@ -68,6 +68,34 @@ window.GRAMMAR = [
   q:[{it:'Ogni giorno uso il computer.',t:'我 每天 用 电脑',py:'Wǒ měitiān yòng diànnǎo.',alt:['我 每 天 用 电脑']},{it:'Vorrei comprare un telefono.',t:'我 想 买 一 个 手机',py:'Wǒ xiǎng mǎi yí ge shǒujī.'},{it:'Sai usare questo computer?',t:'你 会 用 这 个 电脑 吗',py:'Nǐ huì yòng zhè ge diànnǎo ma?'}]},
 
 // ---------------- SPAGNOLO ----------------
+{ id:'es-orto', lang:'es', t:'Scrivere: dall\'italiano allo spagnolo',
+  x:'Le doppie quasi non esistono: comunicación, posible, aplicación (solo rr, ll, cc). -zione → -ción (información), -tà → -dad (ciudad, universidad), -ista resta uguale. Suoni nuovi: ñ (España), j e g davanti a e/i = suono aspirato (trabajo, gente), z e c davanti a e/i (zapato, cena), h sempre muta (hablar, hoy). La "e" congiunzione è y (tú y yo).',
+  ex:[['La comunicación es posible.','','La comunicazione è possibile.'],['Mi ciudad tiene una universidad.','','La mia città ha un\'università.']],
+  q:[{it:'L\'applicazione è nuova.',t:'La aplicación es nueva.',alt:['La app es nueva.']},{it:'La città è grande.',t:'La ciudad es grande.'},{it:'L\'informazione è importante.',t:'La información es importante.'},{it:'Oggi parlo con Marco e Ana.',t:'Hoy hablo con Marco y Ana.'},{it:'Lavoro in Spagna.',t:'Trabajo en España.'}]},
+{ id:'es-articoli', lang:'es', t:'Articoli, genere e plurale',
+  x:'el (maschile), la (femminile), los, las; un, una, unos, unas. Il plurale: + s dopo vocale (casas), + es dopo consonante (ciudades, ordenadores). Attenzione: el problema, el sistema, el día sono maschili; la mano è femminile. Niente "lo" davanti a s+consonante: el estudiante.',
+  ex:[['Los ordenadores son nuevos.','','I computer sono nuovi.'],['Tengo unas preguntas.','','Ho alcune domande.']],
+  q:[{it:'Il problema è il sistema.',t:'El problema es el sistema.'},{it:'Le città sono grandi.',t:'Las ciudades son grandes.'},{it:'Lo studente ha un computer.',t:'El estudiante tiene un ordenador.',alt:['El estudiante tiene un portátil.','El estudiante tiene una computadora.']},{it:'Ho due domande.',t:'Tengo dos preguntas.'}]},
+{ id:'es-presente', lang:'es', t:'Presente: i verbi regolari',
+  x:'Tre gruppi come in italiano. -ar: hablo, hablas, habla, hablamos, habláis, hablan. -er: como, comes, come, comemos, coméis, comen. -ir: vivo, vives, vive, vivimos, vivís, viven. Il soggetto (yo, tú) di solito non si dice.',
+  ex:[['Trabajo en tecnología.','','Lavoro nella tecnologia.'],['¿Vives en Milán?','','Vivi a Milano?']],
+  q:[{it:'Lavoro a casa.',t:'Trabajo en casa.',alt:['Trabajo desde casa.']},{it:'Parlo un po\' di spagnolo.',t:'Hablo un poco de español.'},{it:'Dove vivi?',t:'¿Dónde vives?'},{it:'Studiamo cinese.',t:'Estudiamos chino.'},{it:'Mangi la carne?',t:'¿Comes carne?'}]},
+{ id:'es-verbi', lang:'es', t:'I 6 verbi irregolari che servono subito',
+  x:'tener (tengo, tienes, tiene), ir (voy, vas, va), querer (quiero, quieres, quiere), poder (puedo, puedes, puede), hacer (hago, haces, hace), saber (sé, sabes, sabe). Con questi più un infinito dici quasi tutto: quiero aprender, puedo venir, voy a trabajar.',
+  ex:[['Quiero aprender español.','','Voglio imparare lo spagnolo.'],['Voy a la oficina.','','Vado in ufficio.']],
+  q:[{it:'Ho un cane.',t:'Tengo un perro.'},{it:'Vado al lavoro.',t:'Voy al trabajo.',alt:['Voy a trabajar.']},{it:'Voglio imparare lo spagnolo.',t:'Quiero aprender español.'},{it:'Puoi ripetere?',t:'¿Puedes repetir?'},{it:'Non so.',t:'No sé.',alt:['No lo sé.']},{it:'Cosa fai oggi?',t:'¿Qué haces hoy?'}]},
+{ id:'es-hay', lang:'es', t:'Hay: c\'è, ci sono',
+  x:'Hay vale sia per il singolare sia per il plurale, e non cambia mai: hay un problema, hay muchas personas. Per dire DOVE si trova una cosa precisa si usa estar: el móvil está en la mesa.',
+  ex:[['En mi ciudad hay un museo.','','Nella mia città c\'è un museo.'],['¿Hay wifi aquí?','','C\'è il wifi qui?']],
+  q:[{it:'C\'è un problema.',t:'Hay un problema.'},{it:'Ci sono molte app.',t:'Hay muchas aplicaciones.',alt:['Hay muchas apps.']},{it:'Il computer è sul tavolo.',t:'El ordenador está en la mesa.',alt:['El portátil está en la mesa.']},{it:'C\'è il caffè?',t:'¿Hay café?'}]},
+{ id:'es-poss', lang:'es', t:'Possessivi: mi, tu, su',
+  x:'Senza articolo davanti: mi casa (la mia casa), tu móvil, su trabajo (il suo / il loro). Plurale: mis amigos, tus libros. Nuestro / nuestra per "nostro".',
+  ex:[['Mi hermano vive en Madrid.','','Mio fratello vive a Madrid.'],['¿Es tu ordenador?','','È il tuo computer?']],
+  q:[{it:'La mia città è piccola.',t:'Mi ciudad es pequeña.'},{it:'I miei amici parlano spagnolo.',t:'Mis amigos hablan español.'},{it:'È il tuo telefono?',t:'¿Es tu móvil?',alt:['¿Es tu teléfono?']},{it:'La nostra casa è nuova.',t:'Nuestra casa es nueva.'}]},
+{ id:'es-domande', lang:'es', t:'Fare domande',
+  x:'Le parole interrogative hanno l\'accento: qué, quién, dónde, cuándo, cómo, cuánto, por qué. Si scrive ¿ anche all\'inizio. Per una domanda sì/no basta l\'intonazione: ¿Hablas inglés?',
+  ex:[['¿Qué haces?','','Cosa fai?'],['¿Por qué estudias chino?','','Perché studi cinese?']],
+  q:[{it:'Come ti chiami?',t:'¿Cómo te llamas?'},{it:'Di dove sei?',t:'¿De dónde eres?'},{it:'Parli inglese?',t:'¿Hablas inglés?'},{it:'Quando arrivi?',t:'¿Cuándo llegas?'}]},
 { id:'es-ser-estar', lang:'es', t:'Ser o estar',
   x:'Ser: identità, origine, professione, caratteristiche stabili, ora. Estar: posizione, stati temporanei, risultato di un cambiamento, e con il gerundio (estoy trabajando). Trappola per italiani: "sono stanco" = estoy cansado; "la riunione è in ufficio" = la reunión es en la oficina (evento = ser).',
   ex:[['Soy ingeniero y estoy en Milán.','','Sono ingegnere e sono a Milano.'],['El café está frío.','','Il caffè è (diventato) freddo.']],
@@ -102,6 +130,14 @@ window.GRAMMAR = [
   q:[{it:'L\'anno prossimo avrò più tempo.',t:'El año que viene tendré más tiempo.',alt:['El próximo año tendré más tiempo.']},{it:'Mi piacerebbe lavorare in Spagna.',t:'Me gustaría trabajar en España.'},{it:'Cosa faresti con un anno libero?',t:'¿Qué harías con un año libre?'}]},
 
 // ---------------- TEDESCO ----------------
+{ id:'de-basis', lang:'de', t:'Presente: sein, haben e i verbi regolari',
+  x:'Verbi regolari: ich lerne, du lernst, er lernt, wir lernen, ihr lernt, sie lernen. Da sapere a memoria: sein (ich bin, du bist, er ist, wir sind) e haben (ich habe, du hast, er hat, wir haben). Il soggetto va sempre detto.',
+  ex:[['Ich bin müde.','','Sono stanco.'],['Hast du Zeit?','','Hai tempo?']],
+  q:[{it:'Sono italiano.',t:'Ich bin Italiener.'},{it:'Ho un computer nuovo.',t:'Ich habe einen neuen Computer.',alt:['Ich habe einen neuen Rechner.']},{it:'Lavori oggi?',t:'Arbeitest du heute?'},{it:'Impariamo il tedesco.',t:'Wir lernen Deutsch.'}]},
+{ id:'de-fragen', lang:'de', t:'Fare domande',
+  x:'Con parola interrogativa (wer, was, wo, woher, wann, wie, warum): parola + verbo + soggetto. Senza (sì/no): il verbo va al primo posto. Wohnst du in Berlin?',
+  ex:[['Wo wohnst du?','','Dove abiti?'],['Sprichst du Englisch?','','Parli inglese?']],
+  q:[{it:'Come ti chiami?',t:'Wie heißt du?'},{it:'Da dove vieni?',t:'Woher kommst du?'},{it:'Parli italiano?',t:'Sprichst du Italienisch?'},{it:'Perché impari il tedesco?',t:'Warum lernst du Deutsch?'}]},
 { id:'de-v2', lang:'de', t:'Il verbo al secondo posto',
   x:'Nella frase principale il verbo coniugato è sempre il secondo elemento. Se cominci con il tempo o un complemento, il soggetto va dopo il verbo: Heute arbeite ich zu Hause.',
   ex:[['Morgen fahre ich nach Berlin.','','Domani vado a Berlino.']],
@@ -131,13 +167,13 @@ window.GRAMMAR = [
 // Temi di scrittura libera (Diario)
 window.WRITING = {
   zh:['Presentati: nome, nazionalità, lavoro (5 frasi).','La tua giornata di oggi: cosa hai fatto (usa 了).','Cosa ti piace e cosa no (喜欢 / 不喜欢).','La tua famiglia o i tuoi amici.','Cosa vuoi fare questo fine settimana (想).','Il tuo computer e il tuo telefono.'],
-  es:['Cuenta tu fin de semana pasado (indefinido).','Describe cómo era tu vida en Australia (imperfecto).','¿Qué opinas de la inteligencia artificial? (creo que / no creo que + subjuntivo)','Escribe un mensaje a un compañero para quedar la semana que viene.','Explica cómo funciona una aplicación que usas mucho.','Tus planes para el año que viene (futuro / ir a).'],
+  es:['Principiante: preséntate in 5 frasi (Me llamo..., Soy de..., Vivo en..., Trabajo en..., Me gusta...).','Principiante: describe tu casa (Hay..., Tiene..., Mi... es...).','Principiante: tu día normal (Por la mañana..., Por la tarde..., Por la noche...).','Principiante: tu móvil y tu ordenador (Tengo..., Lo uso para...).','Cuenta tu fin de semana pasado (indefinido).','Describe cómo era tu vida en Australia (imperfecto).','¿Qué opinas de la inteligencia artificial? (creo que / no creo que + subjuntivo)','Escribe un mensaje a un compañero para quedar la semana que viene.','Explica cómo funciona una aplicación que usas mucho.','Tus planes para el año que viene (futuro / ir a).'],
   de:['Stell dich vor: Name, Arbeit, Hobbys.','Was hast du gestern gemacht? (Perfekt)','Warum lernst du Deutsch? (weil ...)','Beschreib deinen Arbeitstag.','Schreib eine kurze E-Mail an einen Kollegen.'],
   en:['Write a short review of a tech product you use daily.','Explain a technical concept to a non-technical friend.']
 };
 window.WRITING_CHECK = {
   zh:['Il tempo è prima del verbo?','Con gli aggettivi hai usato 很 e non 是?','Hai messo il classificatore tra numero e nome?','Per il passato negato hai usato 没 e non 不?'],
-  es:['Ser o estar: ognuno al posto giusto?','Indefinido per tempi chiusi, perfecto per oggi / questa settimana?','Congiuntivo dopo quiero que, espero que, cuando + futuro?','Accenti: está, también, más, qué, cómo?'],
+  es:['Niente doppie dove l\'italiano le ha (comunicación, aplicación)?','-zione → -ción e -tà → -dad?','La congiunzione è y, non e?','Ser o estar: ognuno al posto giusto?','Indefinido per tempi chiusi, perfecto per oggi / questa settimana?','Congiuntivo dopo quiero que, espero que, cuando + futuro?','Accenti: está, también, más, qué, cómo?'],
   de:['Verbo al secondo posto nelle principali?','Verbo in fondo dopo weil, dass, wenn?','Participio e infinito in fondo?','Casi giusti dopo mit, bei, für?'],
   en:['Articles and prepositions natural?','Varied linking words?']
 };

@@ -268,17 +268,38 @@ const TOPICS = {
   zh: ['介绍一下你自己。', '你每天做什么？', '你喜欢什么？为什么？', '你的家人怎么样？', '你为什么学习汉语？', '说说你的手机和电脑。'],
   en: ['Explain a technology trend you find overrated.', 'Describe a product you would build with unlimited budget.', 'What did living in Australia teach you?', 'Summarise the last podcast episode you listened to.']
 };
-let rec = null, chunks = [], tick = null, left = 120;
-function topic() { const l = $('sp-lang').value, t = TOPICS[l]; $('sp-topic').innerHTML = `<div class="mean" style="font-size:22px">${esc(t[Math.floor(Math.random() * t.length)])}</div><div class="cardlinks"><button data-tts>Ascolta la domanda</button></div>`; }
+let rec = null, chunks = [], tick = null, left = 20, spItem = null;
+const SPK = () => window.SPEAK || {};
+const spLevel = l => SPK()[l] ? (SR.speak?.[l]?.lv || 1) : 4;
+const spDef = l => (SPK()[l] || [])[spLevel(l) - 1] || { n: 4, name: 'Due minuti', sec: 120, items: null };
+function topic() {
+  const l = $('sp-lang').value, lv = spDef(l), hasLv = !!SPK()[l];
+  $('sp-lv-wrap').hidden = !hasLv; if (hasLv) $('sp-lv').value = String(lv.n);
+  $('sp-title').textContent = hasLv ? `Parlato · livello ${lv.n}: ${lv.name}` : 'Monologo di 2 minuti';
+  $('sp-intro').textContent = lv.n === 1 ? 'Ascolta la domanda e la risposta modello, ripetila 2 volte ad alta voce, poi registra la tua risposta: basta UNA frase.'
+    : lv.n === 2 ? 'Tre frasi, una per ogni inizio già pronto. Va benissimo fermarsi tra una frase e l\'altra.'
+    : lv.n === 3 ? 'Un minuto, seguendo i 4 spunti in ordine. Se manca una parola, girale intorno o dilla in italiano e vai avanti.'
+    : 'Parla 2 minuti senza fermarti, poi riascoltati e dai un voto.';
+  const items = lv.items || (TOPICS[l] || []).map(q => ({ q }));
+  let it = items[Math.floor(Math.random() * items.length)]; if (items.length > 1) for (let k = 0; k < 5 && it === spItem; k++) it = items[Math.floor(Math.random() * items.length)];
+  spItem = it;
+  $('sp-topic').innerHTML = `<div class="mean" style="font-size:22px">${esc(it.q)}</div>${it.it ? `<p class="meta" style="margin:0">${esc(it.it)}</p>` : ''}
+   <div class="cardlinks"><button data-tts="${esc(it.q)}">Ascolta la domanda</button>${it.a ? `<button data-tts="${esc(it.a)}">Ascolta la risposta modello</button>` : ''}</div>
+   ${it.a ? `<details style="text-align:left"><summary>Vedi la risposta modello</summary><p style="font-size:19px;margin:6px 0">${esc(it.a)}</p><p class="meta" style="margin:0">Schema: ${esc(it.tpl)}</p></details>` : ''}
+   ${it.s ? `<ol style="text-align:left;margin:4px 0 0;padding-left:22px;font-size:17px">${it.s.map(x => `<li>${esc(x)}</li>`).join('')}</ol>` : ''}`;
+  left = lv.sec; clock(); $('sp-audio').hidden = true; $('sp-rate').hidden = true; $('sp-up').hidden = true;
+}
 $('sp-new').addEventListener('click', topic);
 $('sp-lang').addEventListener('change', topic);
-$('sp-topic').addEventListener('click', e => { if (e.target.closest('[data-tts]')) say($('sp-topic').querySelector('.mean').textContent, TTS[$('sp-lang').value]); });
+$('sp-lv').addEventListener('change', e => { const l = $('sp-lang').value; SR.speak = SR.speak || {}; SR.speak[l] = { lv: +e.target.value, hist: [] }; save(); topic(); A.render(); });
+$('sp-topic').addEventListener('click', e => { const b = e.target.closest('[data-tts]'); if (b) say(b.dataset.tts, TTS[$('sp-lang').value]); });
+$('sp-up').addEventListener('click', e => { if (e.target.closest('[data-lvup]')) { const l = $('sp-lang').value; SR.speak[l] = { lv: Math.min(4, spLevel(l) + 1), hist: [] }; save(); topic(); A.render(); A.toast('Livello aumentato'); } });
 const clock = () => { $('sp-time').textContent = Math.floor(left / 60) + ':' + String(left % 60).padStart(2, '0'); };
 async function startRec() {
   let stream;
   try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); }
   catch (e) { A.toast('Microfono non disponibile: parla comunque con il timer'); stream = null; }
-  chunks = []; left = 120; clock(); $('sp-audio').hidden = true; $('sp-rate').hidden = true;
+  chunks = []; left = spDef($('sp-lang').value).sec; clock(); $('sp-audio').hidden = true; $('sp-rate').hidden = true;
   if (stream && window.MediaRecorder) {
     rec = new MediaRecorder(stream);
     rec.ondataavailable = e => e.data.size && chunks.push(e.data);
@@ -296,8 +317,15 @@ function stopRec() {
 $('sp-rec').addEventListener('click', () => tick ? stopRec() : startRec());
 $('sp-rate').addEventListener('click', e => {
   const b = e.target.closest('[data-r]'); if (!b) return;
-  A.addTest({ l: $('sp-lang').value, n: 'Monologo 2 minuti', s: b.dataset.r + '/5', o: $('sp-topic').querySelector('.mean')?.textContent || '' });
+  const l = $('sp-lang').value, lv = spDef(l), r = +b.dataset.r;
+  A.addTest({ l, n: SPK()[l] ? `Parlato livello ${lv.n}` : 'Monologo 2 minuti', s: r + '/5', o: spItem?.q || '' });
   $('sp-rate').hidden = true; A.toast('Voto salvato nei Test');
+  if (SPK()[l]) {
+    SR.speak = SR.speak || {}; const st = SR.speak[l] || { lv: 1, hist: [] }; st.hist = [...(st.hist || []), r].slice(-5); SR.speak[l] = st; save();
+    const last = st.hist.slice(-3);
+    if (lv.n < 4 && last.length === 3 && last.every(x => x >= 4)) { $('sp-up').innerHTML = `<p>Le ultime 3 volte ti sei dato 4 o 5. Pronto per il livello ${lv.n + 1}?</p><div class="row"><button class="fill" data-lvup>Sì, passa al livello ${lv.n + 1}</button></div>`; $('sp-up').hidden = false; }
+    else if (lv.n > 1 && last.length === 3 && last.every(x => x <= 2)) { $('sp-up').innerHTML = `<p>Sembra ancora faticoso: puoi tornare al livello ${lv.n - 1} dal menu Livello. Nessun problema, si sale quando è facile.</p>`; $('sp-up').hidden = false; }
+  }
 });
 
 // ---------- frasi e grammatica ----------
@@ -425,6 +453,7 @@ $('pmode').addEventListener('click', e => { const b = e.target.closest('[data-p]
 // ---------- backup ----------
 window.STUDY = {
   rec: lang => { const p = G().filter(p => p.lang === lang).find(p => { const st = gState(p); return st.seen < st.n || st.due; }); return p ? p.t : ''; },
+  speakLevel: l => spLevel(l),
   ctx: () => {
     const zh = decks().filter(d => d.lang === 'zh'); const h = SR.toneHist || [];
     return { backlog: BACKLOG, zhDue: zh.reduce((s, d) => s + dueCount(d), 0), zhNew: zh.reduce((s, d) => s + counts(d).left, 0),

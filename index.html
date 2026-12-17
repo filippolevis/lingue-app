@@ -228,11 +228,15 @@ summary{cursor:pointer;font-weight:500;min-height:44px;display:flex;align-items:
 </div>
 
 <div id="p-parlato" hidden>
-<h2>Monologo di 2 minuti</h2>
-<p class="meta">Parla senza fermarti, poi riascoltati e dai un voto. Il voto finisce nei Test, così vedi il progresso del parlato.</p>
-<label style="max-width:240px">Lingua<select id="sp-lang"><option value="es">Spagnolo</option><option value="de">Tedesco</option><option value="zh">Cinese</option><option value="en">Inglese</option></select></label>
+<h2 id="sp-title">Parlato</h2>
+<p class="meta" id="sp-intro"></p>
+<div class="row" style="align-items:end">
+<label style="flex:1 1 140px">Lingua<select id="sp-lang"><option value="es">Spagnolo</option><option value="de">Tedesco</option><option value="zh">Cinese</option><option value="en">Inglese</option></select></label>
+<label style="flex:1 1 180px" id="sp-lv-wrap">Livello<select id="sp-lv"><option value="1">1 · Una frase (20 s)</option><option value="2">2 · Tre frasi (45 s)</option><option value="3">3 · Un minuto</option><option value="4">4 · Due minuti</option></select></label>
+</div>
+<div class="why" id="sp-up" hidden></div>
 <div class="card" id="sp-topic"></div>
-<div class="row"><button id="sp-new">Altro tema</button><button class="fill" id="sp-rec">Registra</button><span class="lvl" id="sp-time">2:00</span></div>
+<div class="row"><button id="sp-new">Altro tema</button><button class="fill" id="sp-rec">Registra</button><span class="lvl" id="sp-time">0:20</span></div>
 <audio id="sp-audio" controls hidden style="width:100%;margin-top:12px"></audio>
 <div class="row" id="sp-rate" hidden style="margin-top:12px"><span class="meta">Il tuo voto:</span><button data-r="1">1</button><button data-r="2">2</button><button data-r="3">3</button><button data-r="4">4</button><button data-r="5">5</button></div>
 </div>
@@ -279,9 +283,10 @@ summary{cursor:pointer;font-weight:500;min-height:44px;display:flex;align-items:
 <p class="note" style="text-align:center;padding-bottom:24px" id="ver"></p>
 
 <script src="vendor/hanzi-writer.min.js" defer></script>
-<script src="data/decks.js?v=10"></script>
-<script src="data/grammar.js?v=10"></script>
-<script src="js/app.js?v=10"></script>
-<script src="js/study.js?v=10"></script>
+<script src="data/decks.js?v=11"></script>
+<script src="data/grammar.js?v=11"></script>
+<script src="data/speak.js?v=11"></script>
+<script src="js/app.js?v=11"></script>
+<script src="js/study.js?v=11"></script>
 </body>
 </html>
